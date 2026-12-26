@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://38love.com/sitemap.xml
