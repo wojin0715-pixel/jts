@@ -24,7 +24,7 @@ a { color: inherit; text-decoration: none; }
 .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
 /* Header (index.html과 동일) */
-header {
+body > header {
   position: sticky; top: 0; z-index: 20;
   background: rgba(11, 16, 29, 0.88);
   backdrop-filter: blur(12px);
@@ -171,7 +171,7 @@ h1 {
   background: var(--surface); max-width: 100%;
 }
 .table-wrap table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-.table-wrap th, .table-wrap td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table-wrap th, .table-wrap td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; word-break: keep-all; overflow-wrap: break-word; }
 .table-wrap th { color: var(--accent); font-size: 12px; background: rgba(255, 255, 255, 0.02); font-weight: 700; white-space: nowrap; }
 .table-wrap tr:last-child td { border-bottom: none; }
 .table-wrap td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
@@ -228,8 +228,8 @@ footer {
   .nav-links a:not(.nav-guides) { display: none; }
   .nav-links a.nav-guides { padding: 7px 12px; font-size: 13px; }
   .brand { font-size: 16px; }
-  .table-wrap th, .table-wrap td { padding: 9px 10px; font-size: 12.5px; }
-  .table-wrap td:first-child { white-space: normal; }
+  .table-wrap th, .table-wrap td { padding: 8px 9px; font-size: 12px; overflow-wrap: anywhere; }
+  .table-wrap td:first-child { white-space: nowrap; }
   .prose h2 { font-size: 19px; margin-top: 28px; }
   .prose p { font-size: 15px; }
   .summary-box { padding: 16px 16px; }
