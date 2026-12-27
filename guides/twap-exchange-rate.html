@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>원/달러 환율 기준 TWAP란? 기존 MAR과 뭐가 달라지나 | 기초 사전 · 기업 공부</title>
+  <meta name="description" content="2027년 1월 1일부터 원/달러 매매기준율이 기존 MAR(거래량가중평균)에서 오후 4시 TWAP(시간가중평균환율)로 바뀝니다. 산출 방식 차이와 일반 투자자·수출입 기업이 확인할 포인트를 정리했습니다." />
+  <link rel="canonical" href="http://38love.com/guides/twap-exchange-rate.html" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="경제이슈 · 38love.com" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="원/달러 환율 기준 TWAP란? 기존 MAR과 뭐가 달라지나" />
+  <meta property="og:description" content="2027년 1월 1일 시행 — 시간가중평균환율(TWAP)과 거래량가중평균(MAR)의 차이, 투자자·수출입 기업이 볼 포인트를 정리했습니다." />
+  <meta property="og:url" content="http://38love.com/guides/twap-exchange-rate.html" />
+  <meta property="og:image" content="http://38love.com/guides/og-twap.png" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:modified_time" content="2026-12-28" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="원/달러 환율 기준 TWAP란? 기존 MAR과 뭐가 달라지나" />
+  <meta name="twitter:description" content="2027년 1월 1일 시행 — 시간가중평균환율(TWAP)과 거래량가중평균(MAR)의 차이 총정리." />
+  <meta name="twitter:image" content="http://38love.com/guides/og-twap.png" />
+  <meta name="theme-color" content="#0d1321" />
+  <link rel="stylesheet" href="/guides/guides.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "http://38love.com/guides/twap-exchange-rate.html#article",
+        "headline": "원/달러 환율 기준 TWAP란? 기존 MAR과 뭐가 달라지나",
+        "description": "2027년 1월 1일부터 원/달러 매매기준율이 기존 MAR(거래량가중평균)에서 오후 4시 TWAP(시간가중평균환율)로 바뀝니다. 산출 방식 차이와 일반 투자자·수출입 기업이 확인할 포인트를 정리했습니다.",
+        "inLanguage": "ko",
+        "datePublished": "2026-12-28",
+        "dateModified": "2026-12-28",
+        "mainEntityOfPage": "http://38love.com/guides/twap-exchange-rate.html",
+        "image": "http://38love.com/guides/og-twap.png",
+        "articleSection": "환율·금리",
+        "author": { "@type": "Organization", "name": "기업 공부 (38love.com)", "url": "http://38love.com/" },
+        "publisher": { "@type": "Organization", "name": "기업 공부 (38love.com)", "url": "http://38love.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "http://38love.com/" },
+          { "@type": "ListItem", "position": 2, "name": "기초 사전", "item": "http://38love.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "TWAP 환율 기준", "item": "http://38love.com/guides/twap-exchange-rate.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "TWAP과 MAR은 각각 무슨 뜻인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "TWAP은 Time-Weighted Average Price의 약자로 시간가중평균환율입니다. MAR은 Market Average Rate의 약자로 시장평균환율이며, 거래량으로 가중평균(VWAP)한다는 점이 다릅니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "언제부터 바뀌나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "외국환거래규정 개정에 따라 2027년 1월 1일부터 시행됩니다. 1월 1일은 신정 휴장일이어서, 새해 첫 은행 영업일인 1월 4일(월)부터 새 기준에 따른 원/달러 매매기준율이 고시됩니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "개인 환전 환율도 바뀌나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "기준이 되는 매매기준율만 바뀌고, 은행이 고객에게 적용하는 환율은 여전히 매매기준율에 스프레드를 더하거나 빼서 은행이 정합니다. 환전 수수료와 우대율에 따라 은행·채널별로 다릅니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "위안화 환율도 TWAP으로 바뀌나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "아니요. 위안화(CNH)는 원-위안 직거래 시장이라는 특성을 감안해 오전 9시~오후 3시 30분 거래의 MAR을 유지합니다. 달러 외 이종통화는 오후 4시 TWAP의 재정환율로 결정됩니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "왜 거래량이 아니라 시간을 기준으로 하나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "2026년 7월 6일부터 달러-원 현물환 시장이 24시간 개장으로 바뀌면서 오전 9시~오후 3시 30분 거래만 반영하는 MAR로는 하루 전체 환율을 대표하기 어려워졌습니다. 정시 전후 5분 창에서 뽑은 표본을 단순평균하는 시간가중 방식으로 기준을 바꾼 것입니다." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-badge">經</span>
+        <span>경제이슈 <small style="color:var(--muted);font-weight:500;">38love.com</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="/#calendar">증시 일정</a>
+        <a href="/#issues">경제 브리핑</a>
+        <a class="nav-guides active" href="/guides/">📚 기초 사전</a>
+        <a href="/#channels">채널 모음</a>
+        <a href="https://youtube.com/shorts/wzL2jIrJ_7M" class="nav-cta" target="_blank" rel="noopener">YouTube 보기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="/">홈</a><span class="sep">›</span><a href="/guides/">기초 사전</a><span class="sep">›</span><span>TWAP 환율 기준</span>
+    </nav>
+
+    <article class="article-wrap">
+      <header class="article-head">
+        <span class="tag tag-red">환율·금리</span>
+        <h1>원/달러 환율 기준 TWAP란? 기존 MAR과 뭐가 달라지나</h1>
+        <div class="article-meta">
+          <span>기초 사전 · 기업 공부</span><span class="dot">·</span>
+          <time datetime="2026-12-28">2026.12.28 정리</time><span class="dot">·</span>
+          <span>읽는 시간 약 5분</span>
+        </div>
+      </header>
+
+      <div class="summary-box">
+        <div class="label">✅ 3줄 핵심 요약</div>
+        <ol>
+          <li>2027년 1월 1일부터 원/달러 <strong>매매기준율</strong>은 기존 MAR(시장평균환율) 대신 '최근 영업일 오후 4시 <strong>TWAP</strong>(시간가중평균환율)'으로 정해집니다.</li>
+          <li>MAR은 오전 9시~오후 3시 30분 거래를 <strong>거래량</strong>으로 가중평균했고, TWAP은 오후 4시 전후 2분 30초씩 총 5분(15:57:30~16:02:30) 거래에서 1초 간격으로 뽑은 <strong>600개 표본을 단순평균</strong>합니다.</li>
+          <li>배경은 2026년 7월 6일부터 서울외환시장이 24시간 개장으로 바뀐 것입니다. 시행은 당초 2027년 7월에서 6개월 앞당겨졌고, 은행 환전 환율·수출입 결제·외화 평가·미국달러선물 기준가 등에 반영됩니다.</li>
+        </ol>
+      </div>
+
+      <div class="prose">
+        <h2>1. 매매기준율이란 — 은행 환율의 '기준점'</h2>
+        <p><strong>매매기준율</strong>은 은행이 고객과 외화를 사고팔 때 기준으로 삼는 환율입니다. 은행은 매매기준율에 환전 수수료 성격의 스프레드를 더하거나 빼서 현찰 살 때·팔 때, 송금 보낼 때·받을 때 환율을 각각 정합니다. 무역 대금 결제, 외화자산 평가, 회계 처리, 계약서의 기준환율로도 널리 쓰입니다.</p>
+        <p>예를 들어 2026년 12월 4일 KB국민은행 고시에서 달러 매매기준율이 1,323.10원일 때, 고객에게 적용된 현찰 살 때 환율은 1,346.25원, 현찰 팔 때는 1,299.95원, 송금 보낼 때는 1,335.90원, 송금 받을 때는 1,310.30원이었습니다. 같은 기준율에서도 은행이 붙이는 스프레드만큼 차이가 납니다. 참고로 2026년 12월 26일 무렵 달러/원 환율은 1,339.40원 수준이었습니다.</p>
+
+        <h2>2. MAR vs TWAP — 무엇이 어떻게 다른가</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>구분</th><th>기존 MAR (시장평균환율)</th><th>새 TWAP (시간가중평균환율)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>가중 방식</td><td>거래량 가중평균(VWAP) — 거래가 많을 때 가격에 큰 영향</td><td>시간가중 단순평균 — 거래량은 따지지 않음</td></tr>
+              <tr><td>기준 시간</td><td>오전 9:00 ~ 오후 3:30 (서울장)</td><td>오후 4:00 전후 5분 (15:57:30~16:02:30)</td></tr>
+              <tr><td>표본</td><td>시간대 전체 거래</td><td>양대 외국환중개사가 1초 간격으로 뽑은 600개</td></tr>
+              <tr><td>산출 주체</td><td>서울외국환중개·한국자금중개</td><td>서울외국환중개·한국자금중개 (동일)</td></tr>
+              <tr><td>공표·적용</td><td>당일 산출 → 다음 영업일 매매기준율</td><td>오후 4시 직후(약 16:05) 공표 → 최근 영업일 오후 4시 TWAP이 매매기준율</td></tr>
+              <tr><td>적용 통화</td><td>달러, 위안화(CNH) 등</td><td>달러(원/달러). 위안화는 기존 MAR 유지</td></tr>
+              <tr><td>시행</td><td>2026년까지</td><td>2027년 1월 1일부터</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>한 줄로 줄이면 <strong>MAR은 '얼마나 많이 거래됐는가'로 가중</strong>하고, <strong>TWAP은 '언제 거래됐는가'를 똑같이 대우</strong>합니다. MAR에서는 오전에 거래가 몰리면 오전 환율이 기준에 더 크게 반영되지만, TWAP은 오후 4시 전후 5분 동안의 체결을 똑같은 무게로 평균합니다.</p>
+
+        <h2>3. 왜 바뀌나 — 24시간 외환시장 개장</h2>
+        <p>배경은 거래 시간입니다. 2026년 7월 6일부터 달러-원 현물환 시장은 월요일 오전 6시부터 토요일 오전 6시까지 주 5일 쉬지 않고 열립니다(미국 서머타임이 끝난 11월부터는 오전 7시~오전 7시). 주말과 1월 1일을 빼면 국내 공휴일에도 거래됩니다. 하루 종일 거래가 이어지는데 오전 9시~오후 3시 30분 거래만 반영하는 MAR로는 24시간 시장 전체를 대표하기 어려워졌습니다.</p>
+        <p>그래서 24시간 체제에서는 매 정시마다 TWAP을 산출하고, 이 가운데 오후 4시 TWAP을 매매기준율로 쓰기로 했습니다. 재정경제부는 2026년 7월 외국환거래규정을 개정해 2027년 1월 1일 시행을 확정했습니다. 당초 2027년 7월 시행이 거론됐지만 6개월 앞당겨졌습니다. 한국거래소도 이에 맞춰 2027년 1월 4일부터 미국달러선물 기준가격 산출 방식을 바꿉니다.</p>
+        <p>거래량도 늘었습니다. 24시간 개장 이후 은행 간 일평균 현물환 거래량은 189억 8,000만 달러로 2026년 상반기(173억 9,000만 달러)보다 9.2% 증가했습니다. 한국은행 9월 통화신용정책보고서에서는 7월 6일~8월 26일 일평균 거래량이 195억 5,000만 달러로 상반기 대비 12.4% 늘었다고 집계했습니다.</p>
+
+        <h2>4. 일반 투자자·수출입 기업이 볼 포인트</h2>
+        <h3>① 일반 투자자</h3>
+        <ul>
+          <li><strong>환전 환율:</strong> 은행의 대고객 환율은 여전히 은행이 매매기준율에 스프레드를 붙여 정합니다. 환전 수수료·우대율이 환율을 좌우하므로 기준 방식 변경만으로 체감 환율이 크게 달라지지는 않습니다.</li>
+          <li><strong>해외주식·ETF 평가와 환산:</strong> 매매기준율은 외화자산을 원화로 환산할 때도 쓰입니다. 기준 시각이 오후 3시 30분에서 4시로 옮겨지는 만큼, 야간 미국장 변동은 다음 영업일 오후 4시 TWAP에 반영됩니다.</li>
+          <li><strong>달러선물·환율 연동 상품:</strong> 한국거래소 미국달러선물의 기준가격 산출 방식이 2027년 1월 4일부터 새 기준에 맞춰 바뀝니다.</li>
+        </ul>
+        <h3>② 수출입 기업</h3>
+        <ul>
+          <li>무역계약·신용장·내부 ERP에서 매매기준율을 기준환율로 인용하고 있다면, '최근 영업일 오후 4시 TWAP'이라는 새 정의를 계약서와 시스템에 반영해야 합니다.</li>
+          <li>거래량 가중에서 시간 가중으로 바뀌므로 특정 시간대에 대형 결제가 몰리면 기존 MAR과 다른 값이 나올 수 있습니다. 환헤지 비율과 결제 타이밍, 회계 환산 프로세스를 미리 점검할 필요가 있습니다.</li>
+          <li>공휴일에는 서울외환시장이 열려도 환율 고시가 이뤄지지 않아 직전 영업일에 고시된 매매기준율이 적용됩니다. 이 원칙은 TWAP 도입 후에도 같습니다. 위안화는 기존 MAR이 유지되고, 달러 외 이종통화는 오후 4시 TWAP의 재정환율로 결정됩니다.</li>
+        </ul>
+        <div class="callout"><strong>유의할 점:</strong> TWAP은 특정 5분 창의 표본 600개를 단순평균하는 방식입니다. 그 시간대에 거래가 적거나 대형 주문이 몰리면 값이 예상과 달라질 수 있습니다. 서울외국환중개는 매시 정각 TWAP을 공개하고 있으니, 12월 중 기존 MAR과 새 TWAP을 비교해 보는 것이 좋습니다. 국제스왑거래협회(ISDA)도 2026년 12월 KRW KFTC18/KRW02 정산환율의 방법론이 VWAP에서 TWAP으로 바뀌지만 기존 계약의 정의를 고칠 필요는 없다고 안내했습니다.</div>
+
+        <h2>5. 자주 묻는 질문</h2>
+        <div class="faq-item">
+          <h3>Q. TWAP과 MAR은 각각 무슨 뜻인가요?</h3>
+          <p>TWAP은 Time-Weighted Average Price의 약자로 시간가중평균환율입니다. MAR은 Market Average Rate의 약자로 시장평균환율이며, 거래량으로 가중평균(VWAP)한다는 점이 다릅니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 언제부터 바뀌나요?</h3>
+          <p>외국환거래규정 개정에 따라 2027년 1월 1일부터 시행됩니다. 1월 1일은 신정 휴장일이어서, 새해 첫 은행 영업일인 1월 4일(월)부터 새 기준에 따른 원/달러 매매기준율이 고시됩니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 개인 환전 환율도 바뀌나요?</h3>
+          <p>기준이 되는 매매기준율만 바뀌고, 은행이 고객에게 적용하는 환율은 여전히 매매기준율에 스프레드를 더하거나 빼서 은행이 정합니다. 환전 수수료와 우대율에 따라 은행·채널별로 다릅니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 위안화 환율도 TWAP으로 바뀌나요?</h3>
+          <p>아니요. 위안화(CNH)는 원-위안 직거래 시장이라는 특성을 감안해 오전 9시~오후 3시 30분 거래의 MAR을 유지합니다. 달러 외 이종통화는 오후 4시 TWAP의 재정환율로 결정됩니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 왜 거래량이 아니라 시간을 기준으로 하나요?</h3>
+          <p>2026년 7월 6일부터 달러-원 현물환 시장이 24시간 개장으로 바뀌면서 오전 9시~오후 3시 30분 거래만 반영하는 MAR로는 하루 전체 환율을 대표하기 어려워졌습니다. 정시 전후 5분 창에서 뽑은 표본을 단순평균하는 시간가중 방식으로 기준을 바꾼 것입니다.</p>
+        </div>
+
+        <h2>6. 이어서 읽어 볼 글</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/guides/hbm-explained.html">
+            <div class="meta">반도체·산업</div>
+            <h3>HBM이란? D램과 뭐가 다르고 왜 삼성·SK하이닉스가 사활을 거는가</h3>
+            <p>HBM3E·HBM4·HBM4E 세대 비교와 경쟁 구도</p>
+          </a>
+          <a class="related-card" href="/guides/dividend-ex-date.html">
+            <div class="meta">배당·투자</div>
+            <h3>배당락일·배당기준일·선배당 후투자 완벽 정리</h3>
+            <p>D+2 결제 원리와 연말 배당 체크리스트</p>
+          </a>
+        </div>
+        <p style="margin-top:14px;"><a class="inline" href="/guides/">📚 기초 사전 전체 목록 보기 →</a></p>
+
+        <h2>참고 자료</h2>
+        <ul class="source-list">
+          <li>재정경제부, 외환·자본시장 개혁 '한눈에 보는 정책' — TWAP 산출 방식 FAQ</li>
+          <li>서울외국환중개(SMBS), TWAP 안내 및 외국환거래규정 개정(2027.1.1. 시행) 공지</li>
+          <li>한국무역보험공사, FX ISSUE NOTE 제28호 "외환시장 24시간 개장에 따른 변화" (2026.7)</li>
+          <li>KB국민은행, "[시사금융용어] 매매기준율" (2026.7.29) / "[확 바뀐 외환시장] 24시간 거래 시대…내년엔 'TWAP' 매매기준율" (연합인포맥스, 2026.12.22)</li>
+          <li>한국은행, 통화신용정책보고서 (2026.9)</li>
+          <li>ISDA, "KRW KFTC18 / KRW02 Methodology Change" (2026.12.11)</li>
+        </ul>
+        <p class="disclaimer">이 글은 공개된 정부·기관 자료와 보도를 정리한 일반 정보이며, 특정 금융상품의 매수·매도 권유가 아닙니다. 제도 세부 내용은 시행 시점의 공식 공고를 확인하세요.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong>경제이슈 · 38love.com</strong><br />
+        투자 권유가 아닌 정보 정리 목적의 콘텐츠입니다. 모든 투자 판단의 책임은 본인에게 있습니다.
+      </div>
+      <div class="footer-links">
+        <a href="https://youtube.com/shorts/wzL2jIrJ_7M" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@ts65271" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/tt2329392/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://38lovets.blogspot.com/" target="_blank" rel="noopener">책 블로그</a>
+        <a href="/about.html">소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

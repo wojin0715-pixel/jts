@@ -49,6 +49,12 @@
     }
     .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
     .nav-links a:hover { color: var(--text); }
+    .nav-links a.nav-guides {
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--accent); font-weight: 700;
+    }
     .nav-cta {
       padding: 8px 14px; border-radius: 999px;
       background: #ef4444; color: #fff !important; font-weight: 700; font-size: 13px;
@@ -130,6 +136,25 @@
     .article p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
     .article .foot { font-size: 12px; color: #7c8aa5; border-top: 1px solid var(--line); padding-top: 10px; }
 
+    /* Evergreen Guides */
+    .section-more { font-size: 13px; color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .guide-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .guide-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .guide-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .guide-card .tag { align-self: flex-start; margin-right: 0; }
+    .guide-card h3 { font-size: 16px; font-weight: 800; line-height: 1.45; }
+    .guide-card p { font-size: 13.5px; color: var(--muted); }
+    .guide-card .go {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
+      font-size: 12px; color: var(--accent); font-weight: 700;
+    }
+    .read-more { display: inline-block; margin-top: -4px; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .read-more:hover { text-decoration: underline; }
+
     /* Ad / Affiliate Notice Box */
     .ad-slot {
       border: 1px dashed #334569; border-radius: 16px; padding: 22px;
@@ -142,12 +167,15 @@
       color: var(--muted); font-size: 13px;
     }
     .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-    .footer-links { display: flex; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 
     @media (max-width: 760px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .article-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+      .guide-strip { grid-template-columns: 1fr; }
+      .nav-links { display: flex; gap: 8px; }
+      .nav-links a:not(.nav-guides) { display: none; }
+      .nav-links a.nav-guides { padding: 7px 11px; font-size: 13px; }
       th, td { padding: 12px 12px; font-size: 13px; }
     }
   </style>
@@ -162,6 +190,7 @@
       <nav class="nav-links">
         <a href="#calendar">증시 일정</a>
         <a href="#issues">경제 브리핑</a>
+        <a class="nav-guides" href="/guides/">📚 기초 사전</a>
         <a href="#channels">채널 모음</a>
         <a href="https://youtube.com/shorts/wzL2jIrJ_7M" class="nav-cta" target="_blank" rel="noopener">YouTube 보기</a>
       </nav>
@@ -191,6 +220,7 @@
             <div class="meta">01 · 반도체</div>
             <h3>SK하이닉스, 세계 최초 HBM4E 8단 조기 양산</h3>
             <p>핀당 16Gbps+ · 전력효율 +20% 이상(1c D램·12나노). AI 칩 수요로 32GB 큐브 수요가 커지며 8단을 먼저 양산했고, 하나증권은 4분기 영업이익 전망을 102조→99조 원으로 낮추면서도 2027년 매출 556조·영업이익 449조 원을 전망했습니다.</p>
+            <a class="read-more" href="/guides/hbm-explained.html">→ 기초 사전으로 쉽게 보기: HBM이란?</a>
           </div>
           <div class="foot">2026.12.28 · 쇼츠·카드뉴스 연동</div>
         </article>
@@ -199,6 +229,8 @@
             <div class="meta">02 · 외환·배당</div>
             <h3>내일(29일) SK하이닉스 14.1조 배당 · 새 환율 기준 TWAP</h3>
             <p>SK하이닉스 3분기 배당 총액 14.1조 원(주당 2만 원, 29일 지급), 외국인 배당 역송금 추정 약 52억 달러(지분 49%·6조 7,999억 원). 1월 1일부터 원/달러 매매기준율이 기존 거래량가중평균(MAR)에서 시간가중평균환율(TWAP)로 바뀝니다. 최근 달러/원 1,339.40원 마감(12/26).</p>
+            <a class="read-more" href="/guides/dividend-ex-date.html">→ 기초 사전으로 쉽게 보기: 배당락일·선배당</a><br />
+            <a class="read-more" href="/guides/twap-exchange-rate.html">→ 기초 사전으로 쉽게 보기: TWAP 환율 기준</a>
           </div>
           <div class="foot">2026.12.28 · 쇼츠·카드뉴스 연동</div>
         </article>
@@ -223,6 +255,33 @@
         <a class="btn btn-primary" href="https://youtube.com/shorts/wzL2jIrJ_7M" target="_blank" rel="noopener">▶ 오늘 쇼츠 보기</a>
         <a class="btn" href="https://www.tiktok.com/@ts65271/video/7724114796349590836" target="_blank" rel="noopener">🎵 틱톡 영상</a>
         <a class="btn" href="https://www.instagram.com/tt2329392/p/DheAw1Pk35p/" target="_blank" rel="noopener">📸 인스타 카드뉴스</a>
+      </div>
+    </section>
+
+    <section id="guides">
+      <div class="section-head">
+        <h2>📚 오래 두고 보는 기초 사전 · 기업 공부</h2>
+        <a class="section-more" href="/guides/">전체 보기 →</a>
+      </div>
+      <div class="guide-strip">
+        <a class="guide-card" href="/guides/hbm-explained.html">
+          <span class="tag tag-blue">반도체·산업</span>
+          <h3>HBM이란? D램과 뭐가 다르고 왜 삼성·SK하이닉스가 사활을 거는가</h3>
+          <p>AI GPU의 병목을 푸는 고대역폭 메모리. HBM3E·HBM4·HBM4E 세대 비교와 경쟁 구도를 쉽게 풀었습니다.</p>
+          <span class="go">읽어 보기 →</span>
+        </a>
+        <a class="guide-card" href="/guides/dividend-ex-date.html">
+          <span class="tag">배당·투자</span>
+          <h3>배당락일·배당기준일·선배당 후투자 완벽 정리</h3>
+          <p>D+2 결제 원리, 배당락일에 주가가 떨어지는 이유, 선배당 후투자 종목 구분 체크리스트.</p>
+          <span class="go">읽어 보기 →</span>
+        </a>
+        <a class="guide-card" href="/guides/twap-exchange-rate.html">
+          <span class="tag tag-red">환율·금리</span>
+          <h3>원/달러 환율 기준 TWAP란? 기존 MAR과 뭐가 달라지나</h3>
+          <p>2027년 1월 1일 시행. 시간가중평균(TWAP)과 거래량가중평균(MAR)의 차이, 투자자·기업이 볼 포인트.</p>
+          <span class="go">읽어 보기 →</span>
+        </a>
       </div>
     </section>
 
