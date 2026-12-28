@@ -96,7 +96,7 @@
     <section class="page-hero">
       <div class="eyebrow">🕓 평일 오후 4시 5분 · 장 마감 직후 자동 업데이트</div>
       <h1>오늘의 이슈종목<br />거래대금 상위 TOP 5<br />+ 한 줄 이유</h1>
-      <p>오늘 장에서 <strong>거래대금이 가장 많이 오간 종목 5개</strong>와, 그 종목에 돈이 몰린 이유를 한 줄로 정리하는 전용 코너입니다. 평일 오후 4시 5분 장 마감 직후 자동으로 채워지며, 첫 업데이트는 오늘(12/28 월) 16:05에 시작됩니다.</p>
+      <p>오늘 장에서 <strong>거래대금이 가장 많이 오간 종목 5개</strong>와, 그 종목에 돈이 몰린 이유를 한 줄로 정리하는 전용 코너입니다. 평일 오후 4시 5분 장 마감 직후 자동으로 채워지며, 오늘(12/28 월) 장 마감 분이 업데이트됐습니다.</p>
     </section>
 
     <div class="stat-strip">
@@ -114,7 +114,7 @@
       </div>
       <div class="stat">
         <div class="label">다음 업데이트</div>
-        <div class="value">오늘 16:05</div>
+        <div class="value">12/29 (화) 16:05</div>
       </div>
     </div>
 
@@ -125,23 +125,38 @@
       </div>
 
       <!-- 시장 마감 후 자동 업데이트가 채우는 컨테이너. data-status: pending → ready -->
-      <div id="market-close-top5" class="top5-board" data-date="2026-12-28" data-status="pending" data-updated-at="">
-        <div class="notice gold">
-          <span>⏳</span>
-          <div><b>오늘(12/28 월) 오후 4시 5분 장 마감 직후, 첫 「오늘의 이슈종목 TOP 5」가 여기에 자동 업데이트됩니다!</b><br />평일 15:30 정규장 마감 뒤 거래대금을 집계해, 상위 5종목과 한 줄 이유를 16:05에 게시합니다. 집계 전에는 어떤 수치도 미리 쓰지 않습니다.</div>
+      <div id="market-close-top5" class="top5-board" data-date="2026-12-28" data-status="ready" data-updated-at="2026-12-28 16:15 KST">
+        <div class="stat-strip">
+          <div class="stat">
+            <div class="label">코스피 (12/28 종가)</div>
+            <div class="value">5,139.09</div>
+            <div class="sub" style="color:var(--accent);">▼ 107.34 (-2.05%)</div>
+          </div>
+          <div class="stat">
+            <div class="label">코스닥 (12/28 종가)</div>
+            <div class="value">737.70</div>
+            <div class="sub up">▲ 0.47 (+0.06%)</div>
+          </div>
+          <div class="stat">
+            <div class="label">코스피 거래대금</div>
+            <div class="value gold">12.8조 원</div>
+            <div class="sub neutral">개인 -2조 1,698억 · 외국인·기관 순매수</div>
+          </div>
+          <div class="stat">
+            <div class="label">TOP 5 거래대금 합계</div>
+            <div class="value accent">7조 8,329억</div>
+            <div class="sub neutral">정규장 마감 기준 · ETF·ETN·스팩·리츠 제외</div>
+          </div>
         </div>
-        <ol class="top5-list" aria-label="오늘의 이슈종목 TOP 5 집계 전">
-          <li class="top5-slot waiting"><span class="rank">1</span><div class="slot-body"><div class="slot-name">집계 대기 중</div><div class="slot-reason">오늘 16:05 업데이트 예정</div></div></li>
-          <li class="top5-slot waiting"><span class="rank">2</span><div class="slot-body"><div class="slot-name">집계 대기 중</div><div class="slot-reason">오늘 16:05 업데이트 예정</div></div></li>
-          <li class="top5-slot waiting"><span class="rank">3</span><div class="slot-body"><div class="slot-name">집계 대기 중</div><div class="slot-reason">오늘 16:05 업데이트 예정</div></div></li>
-          <li class="top5-slot waiting"><span class="rank">4</span><div class="slot-body"><div class="slot-name">집계 대기 중</div><div class="slot-reason">오늘 16:05 업데이트 예정</div></div></li>
-          <li class="top5-slot waiting"><span class="rank">5</span><div class="slot-body"><div class="slot-name">집계 대기 중</div><div class="slot-reason">오늘 16:05 업데이트 예정</div></div></li>
+
+        <ol class="top5-list" aria-label="오늘의 이슈종목 TOP 5">
+          <li class="top5-slot filled"><span class="rank">1</span><div class="slot-body"><div class="slot-name">삼성전자 <span class="slot-code">005930</span> <span style="font-size:12px;color:var(--muted);font-weight:700;">178,700원 · ▼2.72% · 거래대금 약 3조 1,511억</span></div><div class="slot-reason">미국 대중 반도체 수출통제 강화 우려로 하락했지만, 결산배당(기준일 12/31) 마지막 매수일인 오늘 개인 순매도(약 7,069억원)를 외국인·기관이 받아내며 거래대금 1위.</div></div></li>
+          <li class="top5-slot filled"><span class="rank">2</span><div class="slot-body"><div class="slot-name">SK하이닉스 <span class="slot-code">000660</span> <span style="font-size:12px;color:var(--muted);font-weight:700;">1,134,000원 · ▼3.74% · 거래대금 약 2조 9,430억</span></div><div class="slot-reason">대중 반도체 수출통제 법안 자동 발효 우려에 3.74% 하락. 개인 1조 878억원 순매도를 외국인(+4,635억원)·기관(+6,865억원)이 받아내며 거래 집중.</div></div></li>
+          <li class="top5-slot filled"><span class="rank">3</span><div class="slot-body"><div class="slot-name">삼성전자우 <span class="slot-code">005935</span> <span style="font-size:12px;color:var(--muted);font-weight:700;">153,100원 · ▼2.48% · 거래대금 약 7,624억</span></div><div class="slot-reason">삼성전자와 같은 12/31 결산배당 기준일을 앞둔 마지막 매수일(12/28)에 보통주와 함께 거래가 집중. 반도체 약세로 동반 하락.</div></div></li>
+          <li class="top5-slot filled"><span class="rank">4</span><div class="slot-body"><div class="slot-name">안랩 <span class="slot-code">053800</span> <span style="font-size:12px;color:var(--accent);font-weight:700;">410,000원 · ▲14.53% · 거래대금 약 5,022억</span></div><div class="slot-reason">잇따른 해킹·개인정보 유출 사고로 보안 투자 확대 기대가 커지고 AI 보안 플랫폼 기대가 겹치며 14.53% 급등, 장중 415,000원으로 52주 최고가 경신(투자경고 종목).</div></div></li>
+          <li class="top5-slot filled"><span class="rank">5</span><div class="slot-body"><div class="slot-name">엔키화이트햇 <span class="slot-code">0091L0</span> <span style="font-size:12px;color:var(--accent);font-weight:700;">105,200원 · ▲4.26% · 거래대금 약 4,742억</span></div><div class="slot-reason">12/11 상장한 공격보안 신규 상장주로, 해킹 사고 이후 사이버보안 테마 강세 속 공모가 대비 500%대 급등세 지속. 장중 108,500원까지 상승.</div></div></li>
         </ol>
-        <!--
-          16:05 자동 업데이트 형식(예시):
-          <li class="top5-slot filled"><span class="rank">1</span><div class="slot-body"><div class="slot-name">종목명 <span class="slot-code">000000</span></div><div class="slot-reason">한 줄 이유</div></div></li>
-          data-status="ready" data-updated-at="2026-12-28 16:05 KST" 로 갱신
-        -->
+        <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted);">※ 공개 자료(한국거래소·네이버 증권·언론 보도) 기반 단순 정보 정리이며 투자 권유가 아닙니다. 자세한 내용은 <a href="/posts/2026-12-28-evening.html" style="color:var(--accent);font-weight:700;">12/28 종목이슈 글</a>에서 볼 수 있습니다.</p>
       </div>
     </section>
 
