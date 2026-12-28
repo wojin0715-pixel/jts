@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="큰 뉴스가 터질 때마다 한 항목씩 계속 추가되는 이슈별 수혜주 노트. 한국·미국 대표 참고 종목과 반대 리스크를 함께." />
   <meta name="twitter:image" content="http://38love.com/themes/og-themes.png" />
   <meta name="theme-color" content="#0d1321" />
-  <link rel="stylesheet" href="/assets/market.css?v=20261228" />
+  <link rel="stylesheet" href="/assets/market.css?v=20261228b" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,15 +50,16 @@
     <div class="container nav">
       <a class="brand" href="/">
         <span class="brand-badge">經</span>
-        <span>경제이슈 <small style="color:var(--muted);font-weight:500;">38love.com</small></span>
+        <span>오늘의 이슈 <small style="color:var(--muted);font-weight:500;">38love.com</small></span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a class="nav-box" href="/today/" aria-current="page">오늘의 이슈</a>
+        <a class="nav-box" href="/dividend/" aria-current="page">배당주</a>
+        <a class="nav-box active" href="/themes/" aria-current="page">이슈 수혜주</a>
         <a class="nav-secondary" href="/#calendar">증시 일정</a>
         <a class="nav-secondary" href="/#issues">경제 브리핑</a>
-        <a class="nav-pill" href="/dividend/">💰 배당주</a>
-        <a class="nav-pill active" href="/themes/" aria-current="page">⚡ 이슈 수혜주</a>
-        <a class="nav-pill nav-pill-sub" href="/guides/">📚 기초 사전</a>
-        <a class="nav-cta" href="https://youtube.com/shorts/wzL2jIrJ_7M" target="_blank" rel="noopener">YouTube 보기</a>
+        <a class="nav-guides" href="/guides/">기초 사전</a>
+        <a class="nav-cta" href="https://youtube.com/shorts/wzL2jIrJ_7M" target="_blank" rel="noopener">YouTube</a>
       </nav>
     </div>
   </header>
@@ -576,10 +577,11 @@
   <footer id="channels">
     <div class="container footer-row">
       <div>
-        <strong>경제이슈 · 38love.com</strong><br />
+        <strong>오늘의 이슈 · 38love.com</strong><br />
         투자 권유가 아닌 정보 정리 목적의 콘텐츠입니다. 모든 투자 판단의 책임은 본인에게 있습니다.
       </div>
       <div class="footer-links">
+        <a href="/today/">오늘의 이슈</a>
         <a href="/dividend/">배당주 모음</a>
         <a href="/themes/">이슈 수혜주</a>
         <a href="/guides/">기초 사전</a>

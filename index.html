@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>경제이슈 · 38love.com</title>
-  <meta name="description" content="매일 아침 8시 전에 정리하는 국내외 경제 이슈, 기업 실적 발표, 배당·증시 일정 아카이브. 글로벌 배당주 모음과 이슈·사건별 수혜주 노트, 유튜브·틱톡·인스타그램 '경제이슈(@기업공부)' 공식 홈페이지." />
+  <title>오늘의 이슈 · 38love.com</title>
+  <meta name="description" content="오늘의 이슈와 오늘 돈이 몰린 종목을 한곳에서. 평일 오후 4시 5분 장 마감 직후 거래대금 상위 TOP 5 '오늘의 이슈종목', 매일 아침 8시 전 경제 브리핑, 연 5% 이상 배당주 모음, 이슈·사건별 수혜주 노트를 정리합니다." />
   <style>
     :root {
       --bg: #0d1321;
@@ -29,51 +29,41 @@
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
-    /* Header */
+    /* Header — 전 페이지 공통 통일 네비게이션 */
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(11, 16, 29, 0.88);
+      background: rgba(11, 16, 29, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
+      height: 64px; gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; color: #ffffff; }
     .brand-badge {
       display: inline-flex; align-items: center; justify-content: center;
       width: 32px; height: 32px; border-radius: 10px;
       background: linear-gradient(135deg, #0284c7, #38bdf8);
       color: #08101c; font-weight: 900; font-size: 15px;
     }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); min-width: 0; }
     .nav-links a:hover { color: var(--text); }
-    .nav-links a.nav-guides {
-      padding: 5px 10px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      color: var(--muted); font-weight: 600; font-size: 13px;
+    .nav-box {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 7px 13px; border-radius: 8px; white-space: nowrap;
+      background: rgba(21, 30, 50, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff !important; font-weight: 800; font-size: 13.5px; line-height: 1.2;
     }
-    .nav-links a.nav-guides:hover { color: var(--accent); }
-    .nav-links a.nav-pill {
-      padding: 7px 12px; border-radius: 999px; white-space: nowrap; font-weight: 800;
-      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-    }
-    .nav-links a.nav-pill:hover { transform: translateY(-1px); }
-    .nav-links a.nav-pill.nav-gold {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(245, 158, 11, 0.48);
-      color: #ffd58a;
-    }
-    .nav-links a.nav-pill.nav-cyan {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.42);
-      color: var(--accent);
-    }
+    .nav-box:hover { border-color: rgba(255, 255, 255, 0.55); color: #ffffff !important; }
+    .nav-box.active { border-color: #d4a843; color: #ffffff !important; }
+    .nav-secondary { white-space: nowrap; }
+    .nav-guides { white-space: nowrap; font-weight: 600; }
+    .nav-guides.active { color: var(--text); }
     .nav-cta {
-      padding: 8px 14px; border-radius: 999px;
-      background: #ef4444; color: #fff !important; font-weight: 700; font-size: 13px;
+      padding: 7px 12px; border-radius: 8px; white-space: nowrap;
+      background: #ef4444; color: #fff !important; font-weight: 700; font-size: 12.5px;
     }
 
     /* Hero */
@@ -153,24 +143,27 @@
     .article .foot { font-size: 12px; color: #7c8aa5; border-top: 1px solid var(--line); padding-top: 10px; }
 
     /* Core corner cards */
-    .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .feature-card {
       position: relative; display: flex; flex-direction: column; gap: 12px;
       background: linear-gradient(160deg, #1d2a47 0%, var(--card) 62%);
-      border: 1px solid var(--line); border-radius: 22px; padding: 26px;
-      overflow: hidden; min-height: 260px; min-width: 0;
+      border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+      overflow: hidden; min-height: 250px; min-width: 0;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .feature-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; }
+    .feature-card.today::before { background: linear-gradient(90deg, #34d399, #6ee7b7, transparent); }
     .feature-card.dividend::before { background: linear-gradient(90deg, #f59e0b, #fbbf24, transparent); }
     .feature-card.themes::before { background: linear-gradient(90deg, #38bdf8, #818cf8, transparent); }
     .feature-card:hover { transform: translateY(-2px); }
+    .feature-card.today:hover { border-color: rgba(52, 211, 153, 0.6); }
     .feature-card.dividend:hover { border-color: rgba(245, 158, 11, 0.6); }
     .feature-card.themes:hover { border-color: rgba(56, 189, 248, 0.6); }
     .feature-card .feature-kicker { font-size: 13px; font-weight: 800; color: var(--gold); letter-spacing: -0.01em; }
+    .feature-card.today .feature-kicker, .feature-card.today .feature-go { color: var(--green); }
     .feature-card.themes .feature-kicker { color: var(--accent); }
-    .feature-card h3 { font-size: 22px; font-weight: 800; line-height: 1.38; letter-spacing: -0.02em; }
-    .feature-card p { font-size: 14px; color: var(--muted); }
+    .feature-card h3 { font-size: 20px; font-weight: 800; line-height: 1.38; letter-spacing: -0.02em; }
+    .feature-card p { font-size: 13.5px; color: var(--muted); }
     .feature-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .feature-tags span {
       font-size: 11.5px; font-weight: 700; padding: 4px 8px; border-radius: 8px;
@@ -222,11 +215,13 @@
       .feature-grid { grid-template-columns: 1fr; }
       .feature-card { padding: 20px; min-height: 0; }
       .feature-card h3 { font-size: 19px; }
-      .nav-links { display: flex; gap: 6px; }
-      .nav-links a:not(.nav-pill) { display: none; }
-      .nav-links a.nav-pill { padding: 6px 9px; font-size: 12.5px; }
-      .brand { font-size: 15px; gap: 7px; }
+      .nav { gap: 6px; height: 56px; }
+      .brand { font-size: 13.5px; gap: 6px; }
+      .brand-badge { width: 28px; height: 28px; border-radius: 8px; font-size: 13px; }
       .brand small { display: none; }
+      .nav-links { gap: 4px; }
+      .nav-secondary, .nav-guides, .nav-cta { display: none !important; }
+      .nav-box { padding: 6px 7px; font-size: 11px; border-radius: 8px; }
       th, td { padding: 12px 12px; font-size: 13px; }
     }
   </style>
@@ -234,31 +229,61 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#">
+      <a class="brand" href="/">
         <span class="brand-badge">經</span>
-        <span>경제이슈 <small style="color:var(--muted);font-weight:500;">38love.com</small></span>
+        <span>오늘의 이슈 <small style="color:var(--muted);font-weight:500;">38love.com</small></span>
       </a>
-      <nav class="nav-links">
-        <a href="#calendar">증시 일정</a>
-        <a href="#issues">경제 브리핑</a>
-        <a class="nav-pill nav-gold" href="/dividend/">💰 배당주</a>
-        <a class="nav-pill nav-cyan" href="/themes/">⚡ 이슈 수혜주</a>
-        <a class="nav-guides" href="/guides/">📚 기초 사전</a>
-        <a href="#channels">채널 모음</a>
-        <a href="https://youtube.com/shorts/wzL2jIrJ_7M" class="nav-cta" target="_blank" rel="noopener">YouTube 보기</a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a class="nav-box" href="/today/">오늘의 이슈</a>
+        <a class="nav-box" href="/dividend/">배당주</a>
+        <a class="nav-box" href="/themes/">이슈 수혜주</a>
+        <a class="nav-secondary" href="#calendar">증시 일정</a>
+        <a class="nav-secondary" href="#issues">경제 브리핑</a>
+        <a class="nav-guides" href="/guides/">기초 사전</a>
+        <a class="nav-cta" href="https://youtube.com/shorts/wzL2jIrJ_7M" target="_blank" rel="noopener">YouTube</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">☀️ 매일 오전 8시 전 업데이트 · KRX·한국은행·연준 공식 일정 기반</div>
-      <h1>바쁜 아침, 꼭 알아야 할<br />경제·기업·실적 핵심만 모았습니다</h1>
-      <p>유튜브·틱톡·인스타그램 <strong>'경제이슈(@기업공부)'</strong> 쇼츠와 카드뉴스의 원문 요약, 출처, 배당·폐장·실적 발표 캘린더를 한곳에서 바로 확인하세요.</p>
+      <div class="eyebrow">🔥 오늘의 이슈 · 평일 16:05 오늘의 이슈종목 업데이트</div>
+      <h1>오늘 돈이 몰린 종목 &amp;<br />오늘의 이슈, 한눈에</h1>
+      <p>오늘 장에서 거래대금이 몰린 종목과 그 이유, 매일 아침 8시 전 경제 브리핑, 연 5% 이상 고배당주, 이슈·사건별 수혜주까지 — <strong>38love.com</strong>에서 오늘의 이슈만 빠르게 확인하세요.</p>
       <div class="channel-bar">
         <a class="btn btn-primary" href="https://youtube.com/shorts/wzL2jIrJ_7M" target="_blank" rel="noopener">📺 유튜브 '경제이슈'</a>
         <a class="btn" href="https://www.tiktok.com/@ts65271/video/7724114796349590836" target="_blank" rel="noopener">🎵 틱톡 @ts65271</a>
         <a class="btn" href="https://www.instagram.com/tt2329392/p/DheAw1Pk35p/" target="_blank" rel="noopener">📸 인스타그램 @tt2329392</a>
+      </div>
+    </section>
+
+    <section id="core">
+      <div class="section-head">
+        <h2>🔥 오늘의 이슈 · 오늘부터 챙겨 볼 3대 코너</h2>
+        <span>사전보다 먼저 보는 실전 자료</span>
+      </div>
+      <div class="feature-grid">
+        <a class="feature-card today" href="/today/">
+          <span class="feature-kicker">🕓 오늘의 이슈종목 · 평일 오후 4시 5분 업데이트</span>
+          <h3>오늘 거래대금이 몰린<br />종목 TOP 5 + 한 줄 이유</h3>
+          <p>평일 오후 4시 5분 장 마감 직후, 그날 거래대금 상위 5종목과 각 종목에 돈이 몰린 이유를 한 줄로 정리합니다. 첫 업데이트는 오늘(12/28) 16:05 예정입니다.</p>
+          <div class="feature-tags"><span>거래대금 TOP 5</span><span>한 줄 이유</span><span>평일 16:05</span></div>
+          <span class="feature-go">오늘의 이슈종목 보기 →</span>
+        </a>
+        <a class="feature-card dividend" href="/dividend/">
+          <span class="feature-kicker">💰 배당주 5%+ · 연 5% 이상 고배당만</span>
+          <h3>연 5% 이상 고배당주 · 배당 ETF<br />5개 시장 26개</h3>
+          <p>KB금융·SK텔레콤·현대차2우B 같은 코스피 고배당주부터 JEPI·JEPQ·QYLD·Realty Income·PFF 같은 미국 배당 ETF, 일본 J-REIT·중국 A주·홍콩 H주까지 — 2026년 12월 기준 배당수익률 5% 이상만 모았습니다.</p>
+          <div class="feature-tags"><span>한국(코스피) 6</span><span>미국 7</span><span>일본 3</span><span>중국 4</span><span>홍콩 6</span></div>
+          <span class="feature-go">💰 배당주 5%+ 보기 →</span>
+        </a>
+        <a class="feature-card themes" href="/themes/">
+          <span class="feature-kicker">⚡ 이슈·사건별 수혜주(호재주) 노트</span>
+          <h3>큰 뉴스가 터질 때마다<br />한 항목씩 쌓는 수혜주 노트</h3>
+          <p>전쟁·지정학(방산·정유·해운·금), 미·중 무역전쟁(희토류·리쇼어링), AI·반도체(HBM·전력설비·냉각), 금리 인하·인상, 고환율까지 — 한국·미국 대표 참고 종목과 반대 리스크를 카드마다 함께 적었습니다.</p>
+          <div class="feature-tags"><span>전쟁·지정학</span><span>미·중 무역</span><span>AI·반도체</span><span>금리·환율</span><span>에너지·원자재</span></div>
+          <span class="feature-go">⚡ 이슈 수혜주 노트 보기 →</span>
+        </a>
       </div>
     </section>
 
@@ -308,29 +333,6 @@
         <a class="btn btn-primary" href="https://youtube.com/shorts/wzL2jIrJ_7M" target="_blank" rel="noopener">▶ 오늘 쇼츠 보기</a>
         <a class="btn" href="https://www.tiktok.com/@ts65271/video/7724114796349590836" target="_blank" rel="noopener">🎵 틱톡 영상</a>
         <a class="btn" href="https://www.instagram.com/tt2329392/p/DheAw1Pk35p/" target="_blank" rel="noopener">📸 인스타 카드뉴스</a>
-      </div>
-    </section>
-
-    <section id="core">
-      <div class="section-head">
-        <h2>💰⚡ 오늘부터 챙겨 볼 2대 코너</h2>
-        <span>사전보다 먼저 보는 실전 자료</span>
-      </div>
-      <div class="feature-grid">
-        <a class="feature-card dividend" href="/dividend/">
-          <span class="feature-kicker">🌍 글로벌 배당주 · 배당 ETF 모음</span>
-          <h3>한국·미국·일본·중국·홍콩<br />배당주를 시장별로 한눈에</h3>
-          <p>삼성전자우·KB금융·SK텔레콤 같은 코스피 고배당주부터 SCHD·JEPI·JEPQ·Realty Income 같은 미국 배당 ETF, 도요타·미쓰비시상사·공상은행·HSBC까지. 배당 주기와 참고 수익률, 배당락·세금 체크까지 정리했습니다.</p>
-          <div class="feature-tags"><span>한국(코스피)</span><span>미국(나스닥·S&amp;P)</span><span>일본</span><span>중국</span><span>홍콩</span></div>
-          <span class="feature-go">💰 배당주 모음 보기 →</span>
-        </a>
-        <a class="feature-card themes" href="/themes/">
-          <span class="feature-kicker">⚡ 이슈·사건별 수혜주(호재주) 노트</span>
-          <h3>큰 뉴스가 터질 때마다<br />한 항목씩 쌓는 수혜주 노트</h3>
-          <p>전쟁·지정학(방산·정유·해운·금), 미·중 무역전쟁(희토류·리쇼어링), AI·반도체(HBM·전력설비·냉각), 금리 인하·인상, 고환율까지 — 한국·미국 대표 참고 종목과 반대 리스크를 카드마다 함께 적었습니다.</p>
-          <div class="feature-tags"><span>전쟁·지정학</span><span>미·중 무역</span><span>AI·반도체</span><span>금리·환율</span><span>에너지·원자재</span></div>
-          <span class="feature-go">⚡ 이슈 수혜주 노트 보기 →</span>
-        </a>
       </div>
     </section>
 
@@ -486,10 +488,11 @@
   <footer id="channels">
     <div class="container footer-row">
       <div>
-        <strong>경제이슈 · 38love.com</strong><br />
+        <strong>오늘의 이슈 · 38love.com</strong><br />
         투자 권유가 아닌 정보 정리 목적의 콘텐츠입니다. 모든 투자 판단의 책임은 본인에게 있습니다.
       </div>
       <div class="footer-links">
+        <a href="/today/">오늘의 이슈</a>
         <a href="/dividend/">배당주 모음</a>
         <a href="/themes/">이슈 수혜주</a>
         <a href="/guides/">기초 사전</a>

@@ -24,7 +24,7 @@ body {
 a { color: inherit; text-decoration: none; }
 .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
-/* Header */
+/* Header — 전 페이지 공통 통일 네비게이션 */
 body > header {
   position: sticky; top: 0; z-index: 20;
   background: rgba(11, 16, 29, 0.9);
@@ -38,6 +38,7 @@ body > header {
 .brand {
   display: flex; align-items: center; gap: 10px;
   font-weight: 800; font-size: 18px; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0;
+  color: #ffffff;
 }
 .brand-badge {
   display: inline-flex; align-items: center; justify-content: center;
@@ -45,23 +46,22 @@ body > header {
   background: linear-gradient(135deg, #0284c7, #38bdf8);
   color: #08101c; font-weight: 900; font-size: 15px;
 }
-.nav-links { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--muted); min-width: 0; }
+.nav-links { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); min-width: 0; }
 .nav-links a:hover { color: var(--text); }
+.nav-box {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 7px 13px; border-radius: 8px; white-space: nowrap;
+  background: rgba(21, 30, 50, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff !important; font-weight: 800; font-size: 13.5px; line-height: 1.2;
+}
+.nav-box:hover { border-color: rgba(255, 255, 255, 0.55); color: #ffffff !important; }
+.nav-box.active { border-color: #d4a843; color: #ffffff !important; }
 .nav-secondary { white-space: nowrap; }
-.nav-pill {
-  padding: 6px 11px; border-radius: 999px; white-space: nowrap;
-  border: 1px solid var(--line); background: var(--surface);
-  color: var(--muted); font-weight: 700;
-}
-.nav-pill:hover { border-color: var(--gold); color: var(--text); }
-.nav-pill.active {
-  background: rgba(245, 158, 11, 0.16);
-  border-color: rgba(245, 158, 11, 0.5);
-  color: #ffd58a;
-}
-.nav-pill-sub { font-size: 12.5px; font-weight: 600; padding: 5px 10px; }
+.nav-guides { white-space: nowrap; font-weight: 600; }
+.nav-guides.active { color: var(--text); }
 .nav-cta {
-  padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+  padding: 7px 12px; border-radius: 8px; white-space: nowrap;
   background: #ef4444; color: #fff !important; font-weight: 700; font-size: 12.5px;
 }
 
@@ -279,12 +279,13 @@ footer {
 
 @media (max-width: 760px) {
   .container { padding: 0 16px; }
-  .nav { gap: 6px; }
-  .brand { font-size: 15px; gap: 7px; }
+  .nav { gap: 6px; height: 56px; }
+  .brand { font-size: 13.5px; gap: 6px; }
+  .brand-badge { width: 28px; height: 28px; border-radius: 8px; font-size: 13px; }
   .brand small { display: none; }
-  .nav-links { gap: 6px; }
-  .nav-secondary, .nav-pill-sub, .nav-cta { display: none !important; }
-  .nav-pill { padding: 6px 9px; font-size: 12.5px; }
+  .nav-links { gap: 4px; }
+  .nav-secondary, .nav-guides, .nav-cta { display: none !important; }
+  .nav-box { padding: 6px 7px; font-size: 11px; border-radius: 8px; }
   .page-hero { padding: 16px 0 10px; }
   h1 { font-size: 27px; }
   .page-hero p { font-size: 14.5px; }

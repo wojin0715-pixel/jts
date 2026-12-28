@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 이슈종목 | 38love.com</title>
+  <meta name="description" content="오늘 장에서 거래대금이 가장 많이 오간 종목 TOP 5와 한 줄 이유. 평일 오후 4시 5분 장 마감 직후 자동 업데이트되는 오늘의 이슈종목 전용 코너입니다." />
+  <link rel="canonical" href="http://38love.com/today/" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="오늘의 이슈 · 38love.com" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="오늘의 이슈종목 | 38love.com" />
+  <meta property="og:description" content="평일 오후 4시 5분 장 마감 직후, 그날 거래대금 상위 TOP 5 종목과 돈이 몰린 이유를 한 줄로 정리합니다." />
+  <meta property="og:url" content="http://38love.com/today/" />
+  <meta property="og:image" content="http://38love.com/dividend/og-dividend-market.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="오늘의 이슈종목 | 38love.com" />
+  <meta name="twitter:description" content="평일 오후 4시 5분 장 마감 직후, 그날 거래대금 상위 TOP 5 종목과 한 줄 이유." />
+  <meta name="twitter:image" content="http://38love.com/dividend/og-dividend-market.png" />
+  <meta name="theme-color" content="#0d1321" />
+  <link rel="stylesheet" href="/assets/market.css?v=20261228b" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "http://38love.com/today/#page",
+        "url": "http://38love.com/today/",
+        "name": "오늘의 이슈종목",
+        "description": "평일 오후 4시 5분 장 마감 직후 거래대금 상위 TOP 5 종목과 한 줄 이유를 정리하는 오늘의 이슈종목 코너.",
+        "inLanguage": "ko",
+        "isPartOf": { "@type": "WebSite", "name": "오늘의 이슈 · 38love.com", "url": "http://38love.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "http://38love.com/" },
+          { "@type": "ListItem", "position": 2, "name": "오늘의 이슈종목", "item": "http://38love.com/today/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .top5-board { margin-top: 6px; }
+    .top5-list { list-style: none; display: grid; gap: 10px; margin: 14px 0 0; padding: 0; }
+    .top5-slot {
+      display: flex; align-items: stretch; gap: 12px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+      min-width: 0;
+    }
+    .top5-slot .rank {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #ffd58a; font-weight: 800; font-size: 15px;
+    }
+    .top5-slot .slot-body { min-width: 0; flex: 1; }
+    .top5-slot .slot-name { font-size: 15px; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
+    .top5-slot .slot-name .slot-code { font-size: 12px; color: var(--accent); font-weight: 700; margin-left: 6px; }
+    .top5-slot .slot-reason { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+    .top5-slot.waiting { border-style: dashed; background: rgba(255, 255, 255, 0.02); }
+    .top5-slot.waiting .slot-name { color: #8d9bb5; }
+    .top5-slot.waiting .rank { background: rgba(255, 255, 255, 0.04); border-color: var(--line); color: #7c8aa5; }
+    .today-date { color: var(--gold); font-size: 14px; font-weight: 800; margin-left: 6px; }
+    @media (max-width: 760px) {
+      .top5-slot { padding: 12px; gap: 10px; }
+      .today-date { display: block; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-badge">經</span>
+        <span>오늘의 이슈 <small style="color:var(--muted);font-weight:500;">38love.com</small></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a class="nav-box active" href="/today/" aria-current="page">오늘의 이슈</a>
+        <a class="nav-box" href="/dividend/">배당주</a>
+        <a class="nav-box" href="/themes/">이슈 수혜주</a>
+        <a class="nav-secondary" href="/#calendar">증시 일정</a>
+        <a class="nav-secondary" href="/#issues">경제 브리핑</a>
+        <a class="nav-guides" href="/guides/">기초 사전</a>
+        <a class="nav-cta" href="https://youtube.com/shorts/wzL2jIrJ_7M" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="/">홈</a><span class="sep">›</span><span>오늘의 이슈종목</span>
+    </nav>
+
+    <section class="page-hero">
+      <div class="eyebrow">🕓 평일 오후 4시 5분 · 장 마감 직후 자동 업데이트</div>
+      <h1>오늘의 이슈종목<br />거래대금 상위 TOP 5 + 한 줄 이유</h1>
+      <p>오늘 장에서 <strong>거래대금이 가장 많이 오간 종목 5개</strong>와, 그 종목에 돈이 몰린 이유를 한 줄로 정리하는 전용 코너입니다. 평일 오후 4시 5분 장 마감 직후 자동으로 채워지며, 첫 업데이트는 오늘(12/28 월) 16:05에 시작됩니다.</p>
+    </section>
+
+    <div class="stat-strip">
+      <div class="stat">
+        <div class="label">업데이트 일정</div>
+        <div class="value accent">평일 16:05</div>
+      </div>
+      <div class="stat">
+        <div class="label">선정 기준</div>
+        <div class="value">거래대금 TOP 5</div>
+      </div>
+      <div class="stat">
+        <div class="label">오늘 날짜</div>
+        <div class="value gold">2026.12.28 (월)</div>
+      </div>
+      <div class="stat">
+        <div class="label">다음 업데이트</div>
+        <div class="value">오늘 16:05</div>
+      </div>
+    </div>
+
+    <section id="today-top5" aria-label="오늘의 이슈종목 TOP 5">
+      <div class="section-head">
+        <h2>🔥 오늘의 이슈종목 TOP 5<span class="today-date">2026.12.28 (월)</span></h2>
+        <span>거래대금 상위 · 평일 16:05 업데이트</span>
+      </div>
+
+      <!-- 시장 마감 후 자동 업데이트가 채우는 컨테이너. data-status: pending → ready -->
+      <div id="market-close-top5" class="top5-board" data-date="2026-12-28" data-status="pending" data-updated-at="">
+        <div class="notice gold">
+          <span>⏳</span>
+          <div><b>오늘(12/28 월) 오후 4시 5분 장 마감 직후, 첫 「오늘의 이슈종목 TOP 5」가 여기에 자동 업데이트됩니다!</b><br />평일 15:30 정규장 마감 뒤 거래대금을 집계해, 상위 5종목과 한 줄 이유를 16:05에 게시합니다. 집계 전에는 어떤 수치도 미리 쓰지 않습니다.</div>
+        </div>
+        <ol class="top5-list" aria-label="오늘의 이슈종목 TOP 5 집계 전">
+          <li class="top5-slot waiting"><span class="rank">1</span><div class="slot-body"><div class="slot-name">집계 대기 중</div><div class="slot-reason">오늘 16:05 업데이트 예정</div></div></li>
+          <li class="top5-slot waiting"><span class="rank">2</span><div class="slot-body"><div class="slot-name">집계 대기 중</div><div class="slot-reason">오늘 16:05 업데이트 예정</div></div></li>
+          <li class="top5-slot waiting"><span class="rank">3</span><div class="slot-body"><div class="slot-name">집계 대기 중</div><div class="slot-reason">오늘 16:05 업데이트 예정</div></div></li>
+          <li class="top5-slot waiting"><span class="rank">4</span><div class="slot-body"><div class="slot-name">집계 대기 중</div><div class="slot-reason">오늘 16:05 업데이트 예정</div></div></li>
+          <li class="top5-slot waiting"><span class="rank">5</span><div class="slot-body"><div class="slot-name">집계 대기 중</div><div class="slot-reason">오늘 16:05 업데이트 예정</div></div></li>
+        </ol>
+        <!--
+          16:05 자동 업데이트 형식(예시):
+          <li class="top5-slot filled"><span class="rank">1</span><div class="slot-body"><div class="slot-name">종목명 <span class="slot-code">000000</span></div><div class="slot-reason">한 줄 이유</div></div></li>
+          data-status="ready" data-updated-at="2026-12-28 16:05 KST" 로 갱신
+        -->
+      </div>
+    </section>
+
+    <section aria-label="오늘의 핵심 시장 일정">
+      <div class="section-head">
+        <h2>📅 오늘(12/28) 오전 확인된 핵심 시장 일정</h2>
+        <span>KRX·한국은행·국가데이터처·미 연준 공식 기준</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>날짜</th><th>일정</th><th>체크 포인트</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>12/28 (월)</td>
+              <td><strong>배당 마감</strong> · 결산배당 마지막 매수일 · 대주주 양도세(50억) 회피 매도 마감</td>
+              <td>12월 말 배당기준일 종목은 이날 체결분까지 배당 수령 · 22:30 美 11월 상품무역수지 속보치</td>
+            </tr>
+            <tr>
+              <td>12/28 (월) 16:05</td>
+              <td><strong>오늘의 이슈종목</strong> 첫 자동 업데이트</td>
+              <td>거래대금 상위 TOP 5 + 한 줄 이유 (이 페이지 상단)</td>
+            </tr>
+            <tr>
+              <td>12/29 (화)</td>
+              <td><strong>배당락일</strong> · 한은 금통위 의사록(16:00)</td>
+              <td>한은 ESI(06:00) · 삼성전자 배당락 시 코스피200 -1.24% 추산</td>
+            </tr>
+            <tr>
+              <td>12/30 (수)</td>
+              <td><strong>폐장</strong> · 2026년 마지막 거래일</td>
+              <td>08:00 11월 산업활동동향 · 야간 파생 정상 운영</td>
+            </tr>
+            <tr>
+              <td>12/31 (목)</td>
+              <td><strong>휴장</strong> · 美 FOMC 의사록(04:00 KST)</td>
+              <td>KRX·NXT 모두 휴장 · 08:00 한국 12월 소비자물가지수(CPI)</td>
+            </tr>
+            <tr>
+              <td>2027/1/4 (월)</td>
+              <td><strong>개장</strong> · 2027년 첫 거래일</td>
+              <td>정규장 10:00~15:30 (1시간 연기) · NXT 프리마켓 미운영</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-label="오늘 아침 브리핑 참고">
+      <div class="section-head">
+        <h2>📰 오늘(12/28) 아침 브리핑 4건 · 참고</h2>
+        <span>유튜브 쇼츠 · 틱톡 · 인스타그램 카드뉴스 연동</span>
+      </div>
+      <div class="card-grid" style="grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px;">
+        <article class="stock-card">
+          <div class="stock-top">
+            <div class="stock-title">
+              <h3>SK하이닉스, 세계 최초 HBM4E 8단 조기 양산</h3>
+              <span class="ticker">01 · 반도체</span>
+            </div>
+          </div>
+          <p class="note">핀당 16Gbps+ · 전력효율 +20% 이상(1c D램·12나노). AI 칩 수요로 32GB 큐브 수요가 커지며 8단을 먼저 양산했고, 하나증권은 4분기 영업이익 전망을 102조→99조 원으로 낮추면서도 2027년 매출 556조·영업이익 449조 원을 전망했습니다.</p>
+          <div class="foot"><span>2026.12.28 · 쇼츠·카드뉴스 연동</span><a href="/guides/hbm-explained.html">HBM이란? →</a></div>
+        </article>
+        <article class="stock-card">
+          <div class="stock-top">
+            <div class="stock-title">
+              <h3>내일(29일) SK하이닉스 14.1조 배당 · 새 환율 기준 TWAP</h3>
+              <span class="ticker">02 · 외환·배당</span>
+            </div>
+          </div>
+          <p class="note">SK하이닉스 3분기 배당 총액 14.1조 원(주당 2만 원, 29일 지급), 외국인 배당 역송금 추정 약 52억 달러(지분 49%·6조 7,999억 원). 1월 1일부터 원/달러 매매기준율이 기존 거래량가중평균(MAR)에서 시간가중평균환율(TWAP)로 바뀝니다. 최근 달러/원 1,339.40원 마감(12/26).</p>
+          <div class="foot"><span>2026.12.28 · 쇼츠·카드뉴스 연동</span><a href="/guides/dividend-ex-date.html">배당락일 가이드 →</a></div>
+        </article>
+        <article class="stock-card">
+          <div class="stock-top">
+            <div class="stock-title">
+              <h3>한은 "내년 상반기도 긴축" · 글로벌 자금은 유럽으로</h3>
+              <span class="ticker">03 · 금리·자금</span>
+            </div>
+          </div>
+          <p class="note">한은 '2027 통화신용정책 운영방향'에서 2027년 물가 전망 2.4%(상반기 2.5%·하반기 2.3%)로 목표(2%)를 웃돌 전망입니다. 美 1월 금리 인상 확률 85%(CME 페드워치), 최근 4주 중 3주 미국 주식형 펀드에서 자금이 빠져 유럽으로 이동했습니다. 유럽 스톡스600 연초 이후 +7.49% vs 글로벌 ACWI +4.04%.</p>
+          <div class="foot"><span>2026.12.28 · 쇼츠·카드뉴스 연동</span><span>금리·환율</span></div>
+        </article>
+        <article class="stock-card">
+          <div class="stock-top">
+            <div class="stock-title">
+              <h3>오늘 배당·세금 마감 &amp; 이번 주 핵심 일정</h3>
+              <span class="ticker">04 · 오늘의 체크</span>
+            </div>
+          </div>
+          <p class="note">오늘(12/28) 배당 마지막 매수 &amp; 대주주 양도세(50억) 회피 매도 마감. 12/29 배당락(삼성전자 배당락 시 코스피200 -1.24% 추산)·한은 금통위 의사록(16:00) · 12/30 폐장 · 12/31 휴장·美 FOMC 의사록(04:00) · 1/1 트럼프 '대중 AI칩 수출통제법' 서명 시한. 코스피 5,246.43(지난주 +1.86%), 2027년 첫 개장은 1/4(월) 10:00.</p>
+          <div class="foot"><span>2026.12.28 · 쇼츠·카드뉴스 연동</span><span>오늘의 체크</span></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="callout">
+      <strong>📌 오늘의 이슈종목은 이렇게 올라옵니다:</strong> ① 평일 15:30 정규장 마감 → ② 거래대금 상위 5종목 집계 → ③ 오후 4시 5분(16:05) 이 페이지 상단에 <strong>종목명·종목코드·한 줄 이유</strong> 게시. 거래대금과 한 줄 이유는 공개 시세·뉴스 기준 <strong>참고 정보</strong>이며 특정 종목의 매수 추천이 아닙니다. 주말·공휴일(12/31~1/1 등 휴장일)에는 업데이트되지 않습니다.
+    </div>
+
+    <div class="link-banner">
+      <div>
+        <h3>💰 오늘의 이슈와 함께 보는 연 5% 이상 고배당주</h3>
+        <p>2026년 12월 공개 자료 기준 배당수익률 5% 이상으로 확인된 배당주·배당 ETF 26개를 5개 시장별로 정리했습니다.</p>
+      </div>
+      <a class="btn btn-primary" href="/dividend/">배당주 5%+ 보기 →</a>
+    </div>
+
+    <section aria-label="관련 페이지">
+      <div class="section-head">
+        <h2>🔗 같이 보면 좋은 페이지</h2>
+        <span>38love.com</span>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="/dividend/">
+          <div class="meta">💰 배당주 5%+</div>
+          <h3>연 5% 이상 고배당주 · 배당 ETF 모음 (5개 시장 26개)</h3>
+          <p>한국·미국·일본·중국·홍콩에서 배당수익률 5% 이상으로 확인된 종목만 모았습니다.</p>
+        </a>
+        <a class="related-card" href="/themes/">
+          <div class="meta">⚡ 이슈·사건별 수혜주 노트</div>
+          <h3>큰 뉴스가 터질 때마다 쌓는 수혜주 노트</h3>
+          <p>전쟁·미중 무역·AI·금리·환율 — 사건별 수혜 섹터와 대표 종목, 반대 리스크.</p>
+        </a>
+        <a class="related-card" href="/">
+          <div class="meta">🏠 홈</div>
+          <h3>오늘의 이슈 · 오늘의 브리핑과 증시 일정</h3>
+          <p>매일 오전 8시 전 업데이트하는 국내외 경제 이슈와 핵심 증시 캘린더.</p>
+        </a>
+        <a class="related-card" href="/guides/">
+          <div class="meta">📚 기초 사전</div>
+          <h3>HBM·배당락일·TWAP 환율 기준 기초 개념 3편</h3>
+          <p>뉴스가 지나가도 오래 찾아보는 경제·기업 기초 개념을 한 편씩 쌓아 갑니다.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="channels">
+    <div class="container footer-row">
+      <div>
+        <strong>오늘의 이슈 · 38love.com</strong><br />
+        투자 권유가 아닌 정보 정리 목적의 콘텐츠입니다. 모든 투자 판단의 책임은 본인에게 있습니다.
+      </div>
+      <div class="footer-links">
+        <a href="/today/">오늘의 이슈</a>
+        <a href="/dividend/">배당주 모음</a>
+        <a href="/themes/">이슈 수혜주</a>
+        <a href="/guides/">기초 사전</a>
+        <a href="https://youtube.com/shorts/wzL2jIrJ_7M" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@ts65271" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/tt2329392/" target="_blank" rel="noopener">Instagram</a>
+        <a href="/about.html">소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
