@@ -91,6 +91,7 @@ h1 {
   font-size: clamp(26px, 5vw, 40px);
   font-weight: 800; letter-spacing: -0.03em; line-height: 1.28;
   margin-bottom: 12px;
+  word-break: keep-all;
 }
 .page-hero p { color: var(--muted); font-size: 15.5px; max-width: 780px; }
 .page-hero p strong { color: var(--text); }
