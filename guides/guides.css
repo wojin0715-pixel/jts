@@ -41,7 +41,7 @@ body > header {
   background: linear-gradient(135deg, #0284c7, #38bdf8);
   color: #08101c; font-weight: 900; font-size: 15px;
 }
-.nav-links { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); min-width: 0; }
+.nav-links { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; font-size: 13.5px; color: var(--muted); min-width: 0; }
 .nav-links a:hover { color: var(--text); }
 .nav-box {
   display: inline-flex; align-items: center; justify-content: center;
@@ -53,8 +53,6 @@ body > header {
 .nav-box:hover { border-color: rgba(255, 255, 255, 0.55); color: #ffffff !important; }
 .nav-box.active { border-color: #d4a843; color: #ffffff !important; }
 .nav-secondary { white-space: nowrap; }
-.nav-guides { white-space: nowrap; font-weight: 600; }
-.nav-guides.active { color: var(--text); }
 .nav-cta {
   padding: 7px 12px; border-radius: 8px; white-space: nowrap;
   background: #ef4444; color: #fff !important; font-weight: 700; font-size: 12.5px;
@@ -232,9 +230,9 @@ footer {
   .brand { font-size: 13.5px; gap: 6px; }
   .brand-badge { width: 28px; height: 28px; border-radius: 8px; font-size: 13px; }
   .brand small { display: none; }
-  .nav-links { gap: 4px; }
-  .nav-secondary, .nav-guides, .nav-cta { display: none !important; }
-  .nav-box { padding: 6px 7px; font-size: 11px; border-radius: 8px; }
+  .nav-links { gap: 4px; flex-wrap: nowrap; }
+  .nav-secondary, .nav-cta { display: none !important; }
+  .nav-box { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
   .table-wrap table { table-layout: fixed; width: 100%; }
   .table-wrap th, .table-wrap td { padding: 8px 8px; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
   .table-wrap th:first-child, .table-wrap td:first-child { width: 28%; white-space: normal; }

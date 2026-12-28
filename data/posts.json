@@ -2,19 +2,26 @@
   "site": "38love.com",
   "title": "오늘의 이슈 · 최신 글",
   "updated": "2026-12-28",
-  "count": 9,
+  "count": 5,
   "categories": [
-    { "key": "today", "label": "오늘의 이슈" },
-    { "key": "briefing", "label": "아침 브리핑" },
-    { "key": "themes", "label": "이슈 수혜주" },
-    { "key": "dividend", "label": "배당주" },
-    { "key": "guides", "label": "기초 사전" }
+    {
+      "key": "morning",
+      "label": "아침 이슈"
+    },
+    {
+      "key": "evening",
+      "label": "저녁 이슈"
+    },
+    {
+      "key": "themes",
+      "label": "이슈 수혜주"
+    }
   ],
   "posts": [
     {
       "id": "today-issue",
-      "category": "today",
-      "category_label": "오늘의 이슈",
+      "category": "evening",
+      "category_label": "저녁 이슈",
       "title": "2026.12.28 오늘의 이슈종목 TOP 5 (오후 4시 5분 업데이트 예정)",
       "summary": "오늘 장에서 거래대금이 가장 많이 오간 종목 5개와 돈이 몰린 이유를 한 줄로 정리하는 전용 코너입니다. 평일 오후 4시 5분 장 마감 직후 자동으로 채워지며, 첫 업데이트는 오늘(12/28 월) 16:05에 시작됩니다.",
       "url": "/today/",
@@ -27,8 +34,8 @@
     },
     {
       "id": "2026-12-28-morning",
-      "category": "briefing",
-      "category_label": "아침 브리핑",
+      "category": "morning",
+      "category_label": "아침 이슈",
       "title": "SK하이닉스 HBM4E 조기 양산 · 14.1조 배당 · 한은 긴축 · 연말 일정 (2026.12.28 아침 브리핑)",
       "summary": "SK하이닉스 세계 최초 HBM4E 8단 조기 양산, 29일 14.1조 배당과 TWAP 환율 기준, 한은 '내년 상반기도 긴축', 오늘 배당·세금 마감과 이번 주 핵심 일정을 정리했습니다.",
       "url": "/posts/2026-12-28-morning.html",
@@ -45,8 +52,8 @@
     },
     {
       "id": "2026-12-27-morning",
-      "category": "briefing",
-      "category_label": "아침 브리핑",
+      "category": "morning",
+      "category_label": "아침 이슈",
       "title": "HBM 엔비디아 비중 43% 전망 · 삼성·SK 중국 승인 만료 · 연말 증시 일정 (2026.12.27 아침 브리핑)",
       "summary": "옴디아가 내년 엔비디아 HBM 수요 비중을 43%로 전망한 가운데 HBM 가격 50~90% 상승 전망, 12/31 만료되는 삼성·SK 중국 공장 美 장비 승인, 2027 한·미 금리·환율 전망, 연말 증시 일정을 정리했습니다.",
       "url": "/posts/2026-12-27-morning.html",
@@ -63,8 +70,8 @@
     },
     {
       "id": "2026-12-26-morning",
-      "category": "briefing",
-      "category_label": "아침 브리핑",
+      "category": "morning",
+      "category_label": "아침 이슈",
       "title": "기준금리 3.25% · 코스피 거래대금 연중 최저 · AI 칩플레이션 (2026.12.26 아침 브리핑)",
       "summary": "한국은행 기준금리 3.25%와 가계대출 평균 5.02%, 코스피 거래대금 10.9조 원 연중 최저, AI 수요발 IT 기기 가격 상승(컴퓨터 +25.1%), 달러/원 1,339.40원과 다음 주 일정을 정리했습니다.",
       "url": "/posts/2026-12-26-morning.html",
@@ -90,58 +97,6 @@
       "date_label": "2026. 12. 28.",
       "thumb": "/assets/thumbs/themes.jpg",
       "image": "/themes/og-themes.png",
-      "dynamic": false
-    },
-    {
-      "id": "dividend",
-      "category": "dividend",
-      "category_label": "배당주",
-      "title": "연 5% 이상 고배당주 · 배당 ETF 26종목 (한·미·일·중·홍콩)",
-      "summary": "KB금융·SK텔레콤·현대차2우B 같은 코스피 고배당주부터 JEPI·JEPQ·QYLD·Realty Income·PFF 같은 미국 배당 ETF, 일본 J-REIT·중국 A주·홍콩 H주까지 — 2026년 12월 기준 배당수익률 5% 이상만 모았습니다.",
-      "url": "/dividend/",
-      "date": "2026-12-28",
-      "date_label": "2026. 12. 28.",
-      "thumb": "/assets/thumbs/dividend.jpg",
-      "image": "/dividend/og-dividend-market.png",
-      "dynamic": false
-    },
-    {
-      "id": "guide-hbm",
-      "category": "guides",
-      "category_label": "기초 사전",
-      "title": "HBM이란? D램과 뭐가 다르고 왜 삼성·SK하이닉스가 사활을 거는가",
-      "summary": "AI GPU의 병목을 푸는 고대역폭 메모리. 적층 구조와 HBM3E·HBM4·HBM4E 세대 비교, 삼성전자·SK하이닉스 경쟁 구도를 쉽게 풀었습니다.",
-      "url": "/guides/hbm-explained.html",
-      "date": "2026-12-28",
-      "date_label": "2026. 12. 28.",
-      "thumb": "/assets/thumbs/guide-hbm.jpg",
-      "image": "/guides/og-hbm.png",
-      "dynamic": false
-    },
-    {
-      "id": "guide-dividend-ex-date",
-      "category": "guides",
-      "category_label": "기초 사전",
-      "title": "배당락일·배당기준일·선배당 후투자 완벽 정리",
-      "summary": "D+2 결제 원리 때문에 왜 배당기준일 2영업일 전에 사야 하는지, 배당락일에 주가가 떨어지는 이유와 선배당 후투자 종목 구분 체크리스트.",
-      "url": "/guides/dividend-ex-date.html",
-      "date": "2026-12-28",
-      "date_label": "2026. 12. 28.",
-      "thumb": "/assets/thumbs/guide-dividend.jpg",
-      "image": "/guides/og-dividend.png",
-      "dynamic": false
-    },
-    {
-      "id": "guide-twap",
-      "category": "guides",
-      "category_label": "기초 사전",
-      "title": "원/달러 환율 기준 TWAP란? 기존 MAR과 뭐가 달라지나",
-      "summary": "2027년 1월 1일부터 매매기준율이 거래량가중평균(MAR)에서 시간가중평균(TWAP)으로 바뀝니다. 달라지는 점과 투자자·수출입 기업이 볼 포인트.",
-      "url": "/guides/twap-exchange-rate.html",
-      "date": "2026-12-28",
-      "date_label": "2026. 12. 28.",
-      "thumb": "/assets/thumbs/guide-twap.jpg",
-      "image": "/guides/og-twap.png",
       "dynamic": false
     }
   ]
