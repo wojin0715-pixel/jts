@@ -81,14 +81,14 @@
     <nav class="cat-tabs" aria-label="카테고리 필터">
       <button type="button" class="cat-tab active" data-filter="all" aria-pressed="true">전체</button>
       <button type="button" class="cat-tab" data-filter="morning" aria-pressed="false">아침 이슈</button>
-      <button type="button" class="cat-tab" data-filter="evening" aria-pressed="false">저녁 이슈</button>
+      <button type="button" class="cat-tab" data-filter="evening" aria-pressed="false">종목이슈</button>
       <button type="button" class="cat-tab" data-filter="themes" aria-pressed="false">이슈 수혜주</button>
     </nav>
 
     <div class="post-list" id="post-list">
       <a class="post-row" href="/today/" data-category="evening" data-id="today-issue">
         <div class="post-body">
-          <span class="post-cat cat-evening">저녁 이슈</span>
+          <span class="post-cat cat-evening">종목이슈</span>
           <h2 class="post-title">2026.12.28 오늘의 이슈종목 TOP 5 (오후 4시 5분 업데이트 예정)</h2>
           <p class="post-summary">오늘 장에서 거래대금이 가장 많이 오간 종목 5개와 돈이 몰린 이유를 한 줄로 정리하는 전용 코너입니다. 평일 오후 4시 5분 장 마감 직후 자동으로 채워지며, 첫 업데이트는 오늘(12/28 월) 16:05에 시작됩니다.</p>
           <time class="post-date" datetime="2026-12-28">2026. 12. 28.</time>
@@ -174,7 +174,7 @@
       var labels = {
         all: '전체',
         morning: '아침 이슈',
-        evening: '저녁 이슈',
+        evening: '종목이슈',
         themes: '이슈 수혜주'
       };
       var filters = Object.keys(labels);
