@@ -1,8 +1,8 @@
 {
   "site": "38love.com",
   "title": "오늘의 이슈 · 최신 글",
-  "updated": "2026-12-28",
-  "count": 5,
+  "updated": "2026-12-29",
+  "count": 6,
   "categories": [
     {
       "key": "morning",
@@ -18,6 +18,24 @@
     }
   ],
   "posts": [
+    {
+      "id": "2026-12-29-morning",
+      "category": "morning",
+      "category_label": "아침 이슈",
+      "title": "美 쿠바 공습 · 칩 수출통제 · 나스닥 희토류 폭등 (2026.12.29 아침 브리핑)",
+      "summary": "美 새벽 쿠바 아바나 드론·미사일 시설 정밀 공습, 트럼프 AI 칩 수출통제법 무서명 자동 발효, 나스닥 희토류 급등(CRML +19.39%·USAR +13.13%·MU -1.81%), 오늘 12/29 배당락일과 연말 일정을 정리했습니다.",
+      "url": "/posts/2026-12-29-morning.html",
+      "date": "2026-12-29",
+      "date_label": "2026. 12. 29.",
+      "thumb": "/assets/thumbs/2026-12-29-morning.jpg",
+      "image": "/posts/og-2026-12-29.png",
+      "dynamic": false,
+      "links": {
+        "youtube": "https://youtube.com/shorts/WpgTp6m2AlU",
+        "tiktok": "https://www.tiktok.com/@ts65271/video/7724484245015596308",
+        "instagram": "https://www.instagram.com/tt2329392/reel/DhgkweONHq3/"
+      }
+    },
     {
       "id": "today-issue",
       "category": "evening",
@@ -91,11 +109,11 @@
       "id": "themes",
       "category": "themes",
       "category_label": "이슈 수혜주",
-      "title": "전쟁·미중무역·AI·금리·에너지 이슈별 수혜주 노트 16선",
-      "summary": "전쟁·지정학(방산·정유·해운·금), 미·중 무역전쟁(희토류·리쇼어링), AI·반도체(HBM·전력설비·냉각), 금리 인하·인상, 고환율까지 — 한국·미국 대표 참고 종목과 반대 리스크를 카드마다 함께 적었습니다.",
+      "title": "전쟁·미중무역·AI·금리·에너지 이슈별 수혜주 노트 17선",
+      "summary": "전쟁·지정학(방산·정유·해운·금), 미·중 무역전쟁(희토류·리쇼어링), AI·반도체(HBM·전력설비·냉각), 금리 인하·인상, 고환율까지 — 한국·미국 대표 참고 종목과 반대 리스크를 카드마다 함께 적었습니다. 12/29 美 쿠바 공습·반도체 수출통제법 발효 카드 추가.",
       "url": "/themes/",
-      "date": "2026-12-28",
-      "date_label": "2026. 12. 28.",
+      "date": "2026-12-29",
+      "date_label": "2026. 12. 29.",
       "thumb": "/assets/thumbs/themes.jpg",
       "image": "/themes/og-themes.png",
       "dynamic": false
