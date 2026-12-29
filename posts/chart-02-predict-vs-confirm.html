@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초보 주식 차트 읽기 ② — 눌림 예측매매 vs 확인매매 | 38love.com</title>
+  <meta name="description" content="초보 주식 차트 읽기 2편. 눌림목 자리에서 들어가는 두 방법 — 눌림 예측매매(선제 진입형)와 눌림 확인매매(초보 추천)를 장점·단점·어울리는 자리로 비교하고, 조정의 두 가지 유형(가격 조정·시간 조정)과 눌림목 5가지 체크리스트를 한 장 예시 차트로 정리했습니다. 교육용 가상 예시 · 투자 권유 아님." />
+  <link rel="canonical" href="http://38love.com/posts/chart-02-predict-vs-confirm.html" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="오늘의 이슈 · 38love.com" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="초보 주식 차트 읽기 ② — 눌림 예측매매 vs 확인매매" />
+  <meta property="og:description" content="지지선에 닿을 때 먼저 진입할까, 버티고 다시 오를 때 확인하고 들어갈까? 예측매매와 확인매매를 장점·단점으로 비교하고 눌림목 5가지 체크리스트로 정리했습니다." />
+  <meta property="og:url" content="http://38love.com/posts/chart-02-predict-vs-confirm.html" />
+  <meta property="og:image" content="http://38love.com/charts/chart-02-predict-vs-confirm.png" />
+  <meta property="article:published_time" content="2026-12-29" />
+  <meta property="article:modified_time" content="2026-12-29" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="초보 주식 차트 읽기 ② — 눌림 예측매매 vs 확인매매" />
+  <meta name="twitter:description" content="지지선에 닿을 때 먼저 진입할까, 버티고 다시 오를 때 확인하고 들어갈까? 예측매매와 확인매매를 장점·단점으로 비교하고 눌림목 5가지 체크리스트로 정리했습니다." />
+  <meta name="twitter:image" content="http://38love.com/charts/chart-02-predict-vs-confirm.png" />
+  <meta name="theme-color" content="#0d1321" />
+  <link rel="stylesheet" href="/assets/market.css?v=20261229a" />
+  <link rel="stylesheet" href="/assets/blog.css?v=20261229a" />
+  <style>
+    .chart-figure { margin: 18px 0 0; }
+    .chart-figure img {
+      display: block; max-width: 100%; height: auto; border-radius: 14px;
+      border: 1px solid var(--line); background: #0b101d;
+    }
+    .chart-figure figcaption {
+      margin-top: 9px; font-size: 12px; color: #8b99b4; text-align: center;
+      word-break: keep-all; line-height: 1.6;
+    }
+
+    .method-cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 0; }
+    .method-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px 15px 15px; min-width: 0; display: flex; flex-direction: column; gap: 10px;
+    }
+    .method-card.predict { border-color: rgba(96, 165, 250, 0.42); }
+    .method-card.confirm { border-color: rgba(52, 211, 153, 0.5); box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.14) inset; }
+    .method-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .method-num {
+      flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 900;
+      background: rgba(96, 165, 250, 0.14); border: 1px solid rgba(96, 165, 250, 0.42); color: #93c5fd;
+    }
+    .method-card.confirm .method-num { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.42); color: #6ee7b7; }
+    .method-chip {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em;
+      background: rgba(96, 165, 250, 0.14); border: 1px solid rgba(96, 165, 250, 0.42); color: #93c5fd;
+    }
+    .method-card.confirm .method-chip { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.42); color: #6ee7b7; }
+    .method-card h3 {
+      font-size: 17px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em;
+      margin: 0; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .method-card .method-sub { font-size: 13.5px; line-height: 1.65; color: #c9d4e8; margin: 0; word-break: keep-all; }
+    .pros-cons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .pros-cons li {
+      display: flex; gap: 8px; align-items: flex-start;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--line);
+      border-radius: 12px; padding: 9px 11px; font-size: 13.5px; line-height: 1.65;
+      color: #c9d4e8; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .pros-cons .mark { flex: 0 0 auto; width: 18px; font-weight: 900; text-align: center; }
+    .pros-cons .pro .mark { color: #34d399; }
+    .pros-cons .con .mark { color: #fb7185; }
+    .pros-cons li b { color: var(--text); }
+    .method-fit {
+      margin-top: 2px; padding: 9px 11px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3);
+      font-size: 13px; line-height: 1.6; color: #f1dfb9; word-break: keep-all;
+    }
+    .method-fit b { color: #ffd58a; }
+    .method-card.confirm .method-fit { background: rgba(52, 211, 153, 0.07); border-color: rgba(52, 211, 153, 0.3); color: #cdeee1; }
+    .method-card.confirm .method-fit b { color: #6ee7b7; }
+
+    .type-cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 0; }
+    .type-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 15px 15px 14px; min-width: 0;
+    }
+    .type-card h3 {
+      font-size: 15.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em;
+      margin: 0 0 6px; word-break: keep-all;
+    }
+    .type-card h3 span { color: var(--muted); font-weight: 700; font-size: 12.5px; margin-left: 4px; }
+    .type-card p { font-size: 14px; line-height: 1.7; color: #c9d4e8; margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+    .type-card p b { color: var(--text); }
+
+    .check-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .check-list li {
+      position: relative; padding-left: 22px; font-size: 14px; line-height: 1.7;
+      color: #c9d4e8; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .check-list li::before {
+      content: "✓"; position: absolute; left: 2px; top: 0; color: var(--green); font-weight: 800;
+    }
+    .check-list li b { color: var(--text); }
+    .check-list .num-list { counter-reset: none; }
+
+    .disclaimer-box {
+      margin: 22px 0 0; padding: 14px 16px; border-radius: 14px;
+      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #f1dfb9; font-size: 13.5px; line-height: 1.7; word-break: keep-all;
+    }
+    .disclaimer-box b { color: #ffd58a; }
+
+    @media (min-width: 761px) {
+      .method-cards { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .type-cards { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .chart-figure { margin-top: 22px; }
+    }
+    @media (max-width: 760px) {
+      .method-card h3 { font-size: 16px; }
+      .method-num { width: 30px; height: 30px; border-radius: 9px; font-size: 13px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "http://38love.com/posts/chart-02-predict-vs-confirm.html#article",
+        "headline": "초보 주식 차트 읽기 ② — 눌림 예측매매 vs 확인매매",
+        "description": "눌림목 자리에서 들어가는 두 방법 — 눌림 예측매매(선제 진입형)와 눌림 확인매매(초보 추천)를 장점·단점·어울리는 자리로 비교하고, 조정의 두 가지 유형과 눌림목 5가지 체크리스트를 정리했습니다. 교육용 가상 예시 · 투자 권유 아님.",
+        "inLanguage": "ko",
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "mainEntityOfPage": "http://38love.com/posts/chart-02-predict-vs-confirm.html",
+        "image": "http://38love.com/charts/chart-02-predict-vs-confirm.png",
+        "articleSection": "차트 읽기",
+        "author": { "@type": "Organization", "name": "경제이슈 (38love.com)", "url": "http://38love.com/" },
+        "publisher": { "@type": "Organization", "name": "경제이슈 (38love.com)", "url": "http://38love.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "http://38love.com/" },
+          { "@type": "ListItem", "position": 2, "name": "차트 읽기", "item": "http://38love.com/charts/" },
+          { "@type": "ListItem", "position": 3, "name": "초보 주식 차트 읽기 ② — 눌림 예측매매 vs 확인매매", "item": "http://38love.com/posts/chart-02-predict-vs-confirm.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-badge">經</span>
+        <span>오늘의 이슈 <small style="color:var(--muted);font-weight:500;">38love.com</small></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a class="nav-box" href="/today/">오늘의 이슈</a>
+        <a class="nav-box" href="/themes/">이슈 수혜주</a>
+        <a class="nav-secondary" href="/charts/">차트 읽기</a>
+        <a class="nav-secondary" href="/posts/2026-12-29-morning.html#schedule">증시 일정</a>
+        <a class="nav-secondary" href="/#morning">경제 브리핑</a>
+        <a class="nav-cta" href="https://www.youtube.com/@기업공부" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-wrap">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="/">홈</a><span class="sep">›</span><a href="/charts/">차트 읽기</a><span class="sep">›</span><span>② 예측매매 vs 확인매매</span>
+    </nav>
+
+    <header class="post-head">
+      <span class="post-cat cat-charts">차트 읽기</span>
+      <h1>초보 주식 차트 읽기 ② — 눌림 예측매매 vs 확인매매</h1>
+      <div class="post-meta">
+        <span>경제이슈 · 38love.com</span><span class="dot">·</span>
+        <time datetime="2026-12-29">2026. 12. 29. (화)</time><span class="dot">·</span>
+        <span>초보 차트 읽기 EP.02 · 읽는 시간 약 5분</span>
+      </div>
+      <p class="post-lead">눌림목 자리에서 들어가는 방법은 크게 두 가지입니다. 지지선에 닿을 때 반등을 미리 예상하고 들어가는 <strong>예측매매</strong>, 지지선에서 버티고 다시 오를 때 확인하고 들어가는 <strong>확인매매</strong>. 초보분들께는 <strong>확인매매</strong>를 먼저 익히시길 권합니다.</p>
+    </header>
+
+    <figure class="chart-figure">
+      <img src="/charts/chart-02-predict-vs-confirm.png" alt="눌림 예측매매와 눌림 확인매매를 비교한 교육용 예시 차트. 지지선에 닿을 때 먼저 진입하는 예측매매는 반등과 이탈 위험이, 지지선에서 버티고 다시 오를 때 확인 후 진입하는 확인매매는 지지 확인 후 추세 상승이 표시되어 있습니다. 아래에 눌림목 5가지 체크리스트." width="1080" height="1350" />
+      <figcaption>교육용 가상 예시 차트 · 실제 종목 데이터가 아닙니다. (투자 권유 아님)</figcaption>
+    </figure>
+
+    <section class="post-section" aria-label="두 가지 진입 방법 비교">
+      <h2>한 장 요약 — 눌림 예측매매 vs 눌림 확인매매</h2>
+      <p class="section-sub">그림 속 ①·② 카드와 같은 내용을 장점·단점·어울리는 자리로 정리했습니다.</p>
+      <div class="method-cards">
+        <article class="method-card predict">
+          <div class="method-head">
+            <span class="method-num">①</span>
+            <span class="method-chip">선제 진입형</span>
+          </div>
+          <h3>눌림 예측매매</h3>
+          <p class="method-sub">지지선에 닿을 때 반등을 예상하고 먼저 진입하는 방법입니다. 반등이 바로 나오면 유리하지만, 지지선이 깨질 때의 판단이 어렵습니다.</p>
+          <ul class="pros-cons">
+            <li class="pro"><span class="mark">+</span><span><b>장점</b> — 반등이 빠르면 수익 폭이 크고, 타이밍을 선점할 수 있습니다.</span></li>
+            <li class="con"><span class="mark">−</span><span><b>단점</b> — 지지선이 깨지면 손절 판단이 어렵고 변동성 위험이 큽니다.</span></li>
+          </ul>
+          <div class="method-fit"><b>어울릴 때</b> — 기준가와 상승 근거가 뚜렷한 자리</div>
+        </article>
+        <article class="method-card confirm">
+          <div class="method-head">
+            <span class="method-num">②</span>
+            <span class="method-chip">초보 추천 ★</span>
+          </div>
+          <h3>눌림 확인매매</h3>
+          <p class="method-sub">지지선에서 버티고 다시 오를 때 확인 후 진입하는 방법입니다. 들어가는 자리가 한 박자 늦지만, 틀렸을 때 기준이 분명합니다.</p>
+          <ul class="pros-cons">
+            <li class="pro"><span class="mark">+</span><span><b>장점</b> — 훨씬 안정적이고, 지지 이탈 시 손절 기준이 아주 명확합니다.</span></li>
+            <li class="con"><span class="mark">−</span><span><b>단점</b> — 진입이 조금 늦거나 옆으로 횡보하며 기다릴 수 있습니다.</span></li>
+          </ul>
+          <div class="method-fit"><b>어울릴 때</b> — 기준가·시기가 애매한 초보 매매 구간</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="post-section" aria-label="조정의 두 가지 유형">
+      <h2>조정의 두 가지 유형 — 가격 조정 vs 시간 조정</h2>
+      <p class="section-sub">눌림(조정)이 오는 모습은 크게 두 가지입니다. 어느 쪽인지에 따라 어울리는 매매 방법도 달라집니다.</p>
+      <div class="type-cards">
+        <article class="type-card">
+          <h3>가격 조정 <span>빠른 하락</span></h3>
+          <p>짧은 기간에 <strong>가격이 빠르게 내려와</strong> 지지선을 테스트하는 유형입니다. 반등이 빠를 수 있지만 변동성이 크고, 지지선 이탈 여부를 실시간으로 판단해야 해서 <strong>예측매매</strong>가 어울리는 자리입니다. 초보라면 이 구간에서 확인 없이 먼저 들어가지 않는 것이 안전합니다.</p>
+        </article>
+        <article class="type-card">
+          <h3>시간 조정 <span>옆으로 길게 횡보</span></h3>
+          <p>가격이 깊게 빠지지 않고 <strong>지지선 위에서 옆으로 길게 횡보</strong>하며 시간을 보내는 유형입니다. 기다리는 시간이 길어 답답할 수 있지만, <strong>반등 패턴이 확인된 뒤</strong> 들어가는 확인매매와 잘 맞습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="post-section" aria-label="눌림목 5가지 체크리스트">
+      <h2>들어오기 전 꼭 확인! 눌림목 5가지 체크리스트</h2>
+      <p class="section-sub">그림 맨 아래 다섯 칸과 같은 내용입니다. 위에서부터 차례대로 확인합니다.</p>
+      <ul class="check-list">
+        <li><b>1. 기준 마디 출현</b> — 거래량이 실린 첫 상승 마디가 나왔는지 확인합니다. 눌림을 볼 기준이 먼저 있어야 합니다.</li>
+        <li><b>2. 거래량 감소</b> — 주가가 내려올 때 거래량이 줄어드는지 봅니다. 거래가 줄며 내려오는 것이 건강한 눌림입니다.</li>
+        <li><b>3. 중심값(허리) 위</b> — 조정이 너무 깊지 않고 상승 구간의 중심값(허리) 위에서 버티는지 확인합니다. 지나친 하락은 제외합니다.</li>
+        <li><b>4. 기준가 지지 확인</b> — 기준가(지지선)를 지키는지, 이탈했는지를 먼저 체크합니다.</li>
+        <li><b>5. 패턴 확인</b> — 반등 신호까지 보고 진입합니다. 확인매매라면 이 단계가 진입의 마지막 기준입니다.</li>
+      </ul>
+    </section>
+
+    <section class="post-section" aria-label="초보가 자주 놓치는 포인트">
+      <h2>초보가 자주 놓치는 포인트</h2>
+      <div class="callout">
+        <strong>확인매매는 '늦게 사는 것'이 아니라 '틀린 자리를 피하는 것'입니다.</strong> 예측매매와 확인매매를 섞어 쓰지 말고, 들어가기 전에 내가 어느 쪽으로 들어가는지 먼저 정해 두는 것이 핵심입니다.
+      </div>
+      <ul class="check-list">
+        <li><b>예측매매와 확인매매를 섞지 않기</b> — 예측으로 들어가 놓고 안 되면 확인매매로 바꾸는 식으로 기준을 바꾸지 않습니다.</li>
+        <li><b>확인 없이 먼저 들어가지 않기</b> — 특히 초보 구간에서는 지지 확인·반등 신호를 보고 들어가는 편이 안정적입니다.</li>
+        <li><b>손절 기준 먼저 정하기</b> — 기준가(지지선) 이탈을 손절 기준으로 미리 정해 두면 흔들릴 때 판단이 쉬워집니다.</li>
+      </ul>
+    </section>
+
+    <div class="disclaimer-box" role="note">
+      ⚠️ <b>교육용 안내</b> — 이 글과 차트는 <b>특정 종목 매수·매도 권유가 아닌 차트 원리 이해용 가상 예시</b>입니다. 수치와 캔들은 설명을 위해 만든 것이며 실제 시세가 아닙니다. 투자 판단과 결과의 책임은 본인에게 있습니다.
+    </div>
+
+    <section class="post-section" aria-label="이전 편">
+      <h2>📚 차트 읽기 시리즈</h2>
+      <p class="section-sub">처음 보시는 분은 ①편 눌림목 매수 구간부터 보고 오시면 좋습니다.</p>
+      <div class="related-grid">
+        <a class="related-card" href="/posts/chart-01-pullback.html">
+          <div class="meta">초보 차트 읽기 EP.01 · 2026. 12. 29.</div>
+          <h3>초보 주식 차트 읽기 ① — 눌림목 매수 구간은 어디일까?</h3>
+          <p>전고점 돌파 + 거래량 확인 → 거래량 줄며 되돌림 → 손절 기준 먼저 설정. 눌림목 자리를 한 장 예시 차트와 3단계로 정리했습니다.</p>
+        </a>
+        <a class="related-card" href="/charts/">
+          <div class="meta">초보 차트 읽기</div>
+          <h3>초보 주식 차트 읽기 시리즈 모아보기</h3>
+          <p>한 편에 한 가지씩 차트 원리를 그림과 카드로 정리합니다.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="post-section" aria-label="유튜브 경제이슈">
+      <h2>📺 유튜브에서도 함께 보기</h2>
+      <p class="section-sub">유튜브 <strong>경제이슈</strong> 커뮤니티에도 같은 차트를 올립니다.</p>
+      <div class="channel-bar">
+        <a class="btn btn-primary" href="https://www.youtube.com/@기업공부" target="_blank" rel="noopener">▶ 유튜브 경제이슈 (@기업공부)</a>
+        <a class="btn" href="/charts/">📊 차트 읽기 모음</a>
+        <a class="btn" href="/">🏠 홈으로</a>
+      </div>
+    </section>
+
+    <div class="back-row">
+      <a class="btn back-btn" href="/">← 목록으로</a>
+      <a class="btn" href="/charts/">← 차트 읽기 모음</a>
+      <a class="btn" href="/posts/chart-01-pullback.html">← ①편 눌림목 매수 구간</a>
+    </div>
+
+    <section class="post-section" aria-label="관련 글">
+      <h2>🔗 함께 보면 좋은 글</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/posts/chart-01-pullback.html">
+          <div class="meta">초보 차트 읽기 EP.01</div>
+          <h3>초보 주식 차트 읽기 ① — 눌림목 매수 구간은 어디일까?</h3>
+          <p>전고점 돌파, 거래량 감소, 손절 기준을 한 장 예시 차트와 3단계로 정리했습니다.</p>
+        </a>
+        <a class="related-card" href="/themes/">
+          <div class="meta">이슈 수혜주 · 2026. 12. 29.</div>
+          <h3>전쟁·미중무역·AI·금리·에너지 이슈별 수혜주 노트 17선</h3>
+          <p>이슈별 참고 종목과 반대 리스크를 카드로 정리했습니다.</p>
+        </a>
+        <a class="related-card" href="/today/">
+          <div class="meta">오늘의 이슈 · 종목이슈</div>
+          <h3>오늘의 이슈종목 TOP 5</h3>
+          <p>평일 장 마감 직후 거래대금 상위 5종목과 돈이 몰린 이유를 한 줄로 정리합니다.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="channels">
+    <div class="container footer-row">
+      <div>
+        <strong>오늘의 이슈 · 38love.com</strong><br />
+        투자 권유가 아닌 정보 정리·교육 목적의 콘텐츠입니다. 모든 투자 판단의 책임은 본인에게 있습니다.
+      </div>
+      <div class="footer-links">
+        <a href="/today/">오늘의 이슈</a>
+        <a href="/themes/">이슈 수혜주</a>
+        <a href="/charts/">차트 읽기</a>
+        <a href="https://www.youtube.com/@기업공부" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@ts65271" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/tt2329392/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://38lovets.blogspot.com/" target="_blank" rel="noopener">책 블로그</a>
+        <a href="/about.html">소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "site": "38love.com",
   "title": "오늘의 이슈 · 최신 글",
   "updated": "2026-12-29",
-  "count": 7,
+  "count": 8,
   "categories": [
     {
       "key": "morning",
@@ -22,6 +22,20 @@
     }
   ],
   "posts": [
+    {
+      "id": "chart-02-predict-vs-confirm",
+      "category": "charts",
+      "category_label": "차트 읽기",
+      "title": "초보 주식 차트 읽기 ② — 눌림 예측매매 vs 확인매매",
+      "summary": "눌림목 자리에서 들어가는 두 방법 — 눌림 예측매매(선제 진입형)와 눌림 확인매매(초보 추천)를 장점·단점·어울리는 자리로 비교하고, 조정의 두 가지 유형(가격 조정·시간 조정)과 눌림목 5가지 체크리스트를 정리했습니다.",
+      "url": "/posts/chart-02-predict-vs-confirm.html",
+      "series_url": "/charts/",
+      "date": "2026-12-29",
+      "date_label": "2026. 12. 29.",
+      "thumb": "/assets/thumbs/chart-02-predict-vs-confirm.jpg",
+      "image": "/charts/chart-02-predict-vs-confirm.png",
+      "dynamic": false
+    },
     {
       "id": "chart-01-pullback",
       "category": "charts",
