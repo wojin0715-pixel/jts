@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초보 주식 차트 읽기 ① — 눌림목 매수 구간은 어디일까? | 38love.com</title>
+  <meta name="description" content="초보 주식 차트 읽기 1편. 전고점 저항선을 거래량 실린 양봉으로 돌파한 뒤, 거래량이 줄며 지지선까지 되돌아오는 '눌림목 매수 구간'을 한 장 예시 차트와 3단계로 정리했습니다. 교육용 가상 예시 · 투자 권유 아님." />
+  <link rel="canonical" href="http://38love.com/posts/chart-01-pullback.html" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="오늘의 이슈 · 38love.com" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="초보 주식 차트 읽기 ① — 눌림목 매수 구간은 어디일까?" />
+  <meta property="og:description" content="전고점 돌파 + 거래량 확인 → 거래량 줄며 되돌림 → 손절 기준 먼저 설정. 눌림목 자리를 한 장 예시 차트와 3단계로 정리했습니다." />
+  <meta property="og:url" content="http://38love.com/posts/chart-01-pullback.html" />
+  <meta property="og:image" content="http://38love.com/charts/chart-01-pullback.png" />
+  <meta property="article:published_time" content="2026-12-29" />
+  <meta property="article:modified_time" content="2026-12-29" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="초보 주식 차트 읽기 ① — 눌림목 매수 구간은 어디일까?" />
+  <meta name="twitter:description" content="전고점 돌파 + 거래량 확인 → 거래량 줄며 되돌림 → 손절 기준 먼저 설정. 눌림목 자리를 한 장 예시 차트와 3단계로 정리했습니다." />
+  <meta name="twitter:image" content="http://38love.com/charts/chart-01-pullback.png" />
+  <meta name="theme-color" content="#0d1321" />
+  <link rel="stylesheet" href="/assets/market.css?v=20261229a" />
+  <link rel="stylesheet" href="/assets/blog.css?v=20261229a" />
+  <style>
+    .chart-figure { margin: 18px 0 0; }
+    .chart-figure img {
+      display: block; max-width: 100%; height: auto; border-radius: 14px;
+      border: 1px solid var(--line); background: #0b101d;
+    }
+    .chart-figure figcaption {
+      margin-top: 9px; font-size: 12px; color: #8b99b4; text-align: center;
+      word-break: keep-all; line-height: 1.6;
+    }
+
+    .step-cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 0; }
+    .step-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 15px 15px 14px; display: flex; gap: 12px; align-items: flex-start; min-width: 0;
+    }
+    .step-num {
+      flex: 0 0 auto; width: 38px; height: 38px; border-radius: 11px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 900; letter-spacing: 0.01em;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.38); color: #ffd58a;
+    }
+    .step-card:nth-child(2) .step-num { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.38); color: #6ee7b7; }
+    .step-card:nth-child(3) .step-num { background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.38); color: #fda4af; }
+    .step-body { min-width: 0; flex: 1 1 auto; }
+    .step-body h3 {
+      font-size: 16px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em;
+      margin: 6px 0 5px; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .step-body p { font-size: 14px; line-height: 1.7; color: #c9d4e8; margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+    .legend { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .legend li {
+      display: flex; gap: 10px; align-items: flex-start;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--line);
+      border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.6;
+      color: #c9d4e8; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .legend .swatch { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 4px; margin-top: 5px; }
+    .legend .sw-res { background: #f5c542; }
+    .legend .sw-sup { background: #34d399; }
+    .legend .sw-stop { background: #fb7185; }
+    .legend .sw-ma { background: #f59e0b; border-radius: 999px; }
+    .legend .sw-vol { background: #64748b; }
+    .legend li b { color: var(--text); }
+
+    .check-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .check-list li {
+      position: relative; padding-left: 22px; font-size: 14px; line-height: 1.7;
+      color: #c9d4e8; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .check-list li::before {
+      content: "✓"; position: absolute; left: 2px; top: 0; color: var(--green); font-weight: 800;
+    }
+    .check-list li b { color: var(--text); }
+
+    .disclaimer-box {
+      margin: 22px 0 0; padding: 14px 16px; border-radius: 14px;
+      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #f1dfb9; font-size: 13.5px; line-height: 1.7; word-break: keep-all;
+    }
+    .disclaimer-box b { color: #ffd58a; }
+
+    .yt-banner { margin-top: 20px; }
+
+    @media (min-width: 761px) {
+      .step-cards { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .step-card { flex-direction: column; gap: 6px; padding: 18px 18px 18px; }
+      .step-body h3 { margin-top: 4px; font-size: 17px; }
+      .chart-figure { margin-top: 22px; }
+    }
+    @media (max-width: 760px) {
+      .step-body h3 { font-size: 15.5px; }
+      .step-num { width: 34px; height: 34px; border-radius: 10px; font-size: 13px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "http://38love.com/posts/chart-01-pullback.html#article",
+        "headline": "초보 주식 차트 읽기 ① — 눌림목 매수 구간은 어디일까?",
+        "description": "전고점 저항선을 거래량 실린 양봉으로 돌파한 뒤, 거래량이 줄며 지지선까지 되돌아오는 '눌림목 매수 구간'을 한 장 예시 차트와 3단계로 정리했습니다. 교육용 가상 예시 · 투자 권유 아님.",
+        "inLanguage": "ko",
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "mainEntityOfPage": "http://38love.com/posts/chart-01-pullback.html",
+        "image": "http://38love.com/charts/chart-01-pullback.png",
+        "articleSection": "차트 읽기",
+        "author": { "@type": "Organization", "name": "경제이슈 (38love.com)", "url": "http://38love.com/" },
+        "publisher": { "@type": "Organization", "name": "경제이슈 (38love.com)", "url": "http://38love.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "http://38love.com/" },
+          { "@type": "ListItem", "position": 2, "name": "차트 읽기", "item": "http://38love.com/charts/" },
+          { "@type": "ListItem", "position": 3, "name": "초보 주식 차트 읽기 ① — 눌림목 매수 구간", "item": "http://38love.com/posts/chart-01-pullback.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-badge">經</span>
+        <span>오늘의 이슈 <small style="color:var(--muted);font-weight:500;">38love.com</small></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a class="nav-box" href="/today/">오늘의 이슈</a>
+        <a class="nav-box" href="/themes/">이슈 수혜주</a>
+        <a class="nav-secondary" href="/charts/">차트 읽기</a>
+        <a class="nav-secondary" href="/posts/2026-12-29-morning.html#schedule">증시 일정</a>
+        <a class="nav-secondary" href="/#morning">경제 브리핑</a>
+        <a class="nav-cta" href="https://www.youtube.com/@기업공부" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-wrap">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="/">홈</a><span class="sep">›</span><a href="/charts/">차트 읽기</a><span class="sep">›</span><span>① 눌림목 매수 구간</span>
+    </nav>
+
+    <header class="post-head">
+      <span class="post-cat cat-charts">차트 읽기</span>
+      <h1>초보 주식 차트 읽기 ① — 눌림목 매수 구간은 어디일까?</h1>
+      <div class="post-meta">
+        <span>경제이슈 · 38love.com</span><span class="dot">·</span>
+        <time datetime="2026-12-29">2026. 12. 29. (화)</time><span class="dot">·</span>
+        <span>초보 차트 읽기 EP.01 · 읽는 시간 약 4분</span>
+      </div>
+      <p class="post-lead">전고점(저항선)을 뚫고 올라간 주가는 대개 한 번 쉬어 갑니다. 그 되돌림 자리, 이른바 <strong>눌림목</strong>을 어디로 보고 어떻게 확인하는지 한 장의 예시 차트와 3단계로 정리했습니다.</p>
+    </header>
+
+    <figure class="chart-figure">
+      <img src="/charts/chart-01-pullback.png" alt="눌림목 매수 구간 예시 차트. 전고점 저항선(100)을 거래량이 실린 양봉으로 돌파한 뒤, 거래량이 줄며 지지선까지 되돌아오는 초록 박스 구간, 그리고 지지선 이탈 시 손절 체크선(약 96)을 표시한 교육용 가상 차트" width="1080" height="1350" />
+      <figcaption>교육용 가상 예시 차트 · 실제 종목 데이터가 아닙니다. (투자 권유 아님)</figcaption>
+    </figure>
+
+    <section class="post-section" aria-label="눌림목 3단계">
+      <h2>한 장 요약 — 눌림목 3단계</h2>
+      <p class="section-sub">그림 아래 01·02·03 카드와 같은 내용입니다.</p>
+      <div class="step-cards">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <div class="step-body">
+            <h3>돌파 + 거래량 확인</h3>
+            <p>전고점 저항선을 <strong>거래량이 실린 양봉</strong>으로 먼저 넘는지 확인합니다.</p>
+          </div>
+        </article>
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <div class="step-body">
+            <h3>거래량 줄며 되돌림</h3>
+            <p>이전 저항선 부근까지 내려올 때 <strong>거래량이 줄면</strong> 건강한 눌림목일 가능성이 높습니다.</p>
+          </div>
+        </article>
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <div class="step-body">
+            <h3>손절 기준 먼저 설정</h3>
+            <p>지지선 아래로 크게 깨지면 <strong>계획대로 정리</strong>하는 습관이 가장 중요합니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="post-section" aria-label="그림 속 표시 읽기">
+      <h2>그림 속 표시 읽기</h2>
+      <p class="section-sub">예시 차트에 표시된 다섯 가지를 알아 두면 다른 차트에서도 같은 자리를 찾을 수 있습니다.</p>
+      <ul class="legend">
+        <li><span class="swatch sw-res"></span><span><b>노란 점선 (100) — 이전 저항선 → 지지선.</b> 한 번 막혔던 전고점 가격대를 돌파하면, 이후에는 가격을 받쳐 주는 지지선 역할로 바뀌는 경우가 많습니다.</span></li>
+        <li><span class="swatch sw-sup"></span><span><b>초록 박스 — 눌림목 지지 확인 구간.</b> 주가가 지지선 부근까지 거래량을 줄이며 내려와 다시 지지되는지 지켜보는 자리(분할 매수 관심 구간)입니다.</span></li>
+        <li><span class="swatch sw-stop"></span><span><b>빨간 점선 (약 96) — 손절 체크선.</b> 지지선 아래로 크게 이탈하면 눌림목 시나리오가 틀어진 것으로 보고, 미리 정한 기준에 따라 정리하는 선입니다.</span></li>
+        <li><span class="swatch sw-ma"></span><span><b>주황 곡선 — 이동평균선(예시).</b> 가격의 흐름을 완만하게 이어 그린 선으로, 눌림이 추세를 깨지 않는지 가늠하는 보조 지표입니다.</span></li>
+        <li><span class="swatch sw-vol"></span><span><b>아래 막대 — 거래량.</b> 돌파할 때는 막대가 길어지고(↑), 되돌림 구간에서는 짧아지는지(↓)를 위 차트와 함께 확인합니다.</span></li>
+      </ul>
+    </section>
+
+    <section class="post-section" aria-label="초보가 자주 놓치는 포인트">
+      <h2>초보가 자주 놓치는 포인트</h2>
+      <div class="callout">
+        <strong>눌림목은 '미리 정한 가격대'에서만 봅니다.</strong> 기분상 싸 보이는 아무 자리에서 사는 것이 아니라, 전고점·지지선·거래량·손절선을 먼저 표시해 두고 그 안에서 판단하는 것이 핵심입니다.
+      </div>
+      <ul class="check-list">
+        <li><b>거래량 없는 돌파를 따라가지 않기</b> — 막대가 늘지 않은 돌파는 다시 저항선 아래로 내려오는 경우가 많습니다.</li>
+        <li><b>되돌림이 얕은지, 깊은지 보기</b> — 지지선 부근에서 멈추고 거래량이 줄면 계획대로, 지지선을 크게 깨면 3단계 손절 기준을 적용합니다.</li>
+        <li><b>손절 가격을 먼저 적어 두기</b> — 들어가기 전에 '어디까지 내려오면 틀린 것인지'를 정해 두면 흔들릴 때 판단이 쉬워집니다.</li>
+      </ul>
+    </section>
+
+    <div class="disclaimer-box" role="note">
+      ⚠️ <b>교육용 안내</b> — 이 글과 차트는 <b>특정 종목 매수·매도 권유가 아닌 차트 원리 이해용 가상 예시</b>입니다. 수치와 캔들은 설명을 위해 만든 것이며 실제 시세가 아닙니다. 투자 판단과 결과의 책임은 본인에게 있습니다.
+    </div>
+
+    <section class="post-section" aria-label="유튜브 경제이슈">
+      <h2>📺 유튜브에서도 함께 보기</h2>
+      <p class="section-sub">유튜브 <strong>경제이슈</strong> 커뮤니티에도 같은 차트를 올립니다.</p>
+      <div class="channel-bar">
+        <a class="btn btn-primary" href="https://www.youtube.com/@기업공부" target="_blank" rel="noopener">▶ 유튜브 경제이슈 (@기업공부)</a>
+        <a class="btn" href="/charts/">📊 차트 읽기 모음</a>
+      </div>
+    </section>
+
+    <div class="back-row">
+      <a class="btn back-btn" href="/">← 목록으로</a>
+      <a class="btn" href="/charts/">← 차트 읽기 모음</a>
+    </div>
+
+    <section class="post-section" aria-label="관련 글">
+      <h2>🔗 함께 보면 좋은 글</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/charts/">
+          <div class="meta">초보 차트 읽기</div>
+          <h3>초보 주식 차트 읽기 시리즈 모아보기</h3>
+          <p>한 편에 한 가지씩 차트 원리를 그림과 3단계 카드로 정리합니다.</p>
+        </a>
+        <a class="related-card" href="/themes/">
+          <div class="meta">이슈 수혜주 · 2026. 12. 29.</div>
+          <h3>전쟁·미중무역·AI·금리·에너지 이슈별 수혜주 노트 17선</h3>
+          <p>이슈별 참고 종목과 반대 리스크를 카드로 정리했습니다.</p>
+        </a>
+        <a class="related-card" href="/today/">
+          <div class="meta">오늘의 이슈 · 종목이슈</div>
+          <h3>오늘의 이슈종목 TOP 5</h3>
+          <p>평일 장 마감 직후 거래대금 상위 5종목과 돈이 몰린 이유를 한 줄로 정리합니다.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="channels">
+    <div class="container footer-row">
+      <div>
+        <strong>오늘의 이슈 · 38love.com</strong><br />
+        투자 권유가 아닌 정보 정리·교육 목적의 콘텐츠입니다. 모든 투자 판단의 책임은 본인에게 있습니다.
+      </div>
+      <div class="footer-links">
+        <a href="/today/">오늘의 이슈</a>
+        <a href="/themes/">이슈 수혜주</a>
+        <a href="/charts/">차트 읽기</a>
+        <a href="https://www.youtube.com/@기업공부" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@ts65271" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/tt2329392/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://38lovets.blogspot.com/" target="_blank" rel="noopener">책 블로그</a>
+        <a href="/about.html">소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

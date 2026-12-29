@@ -2,7 +2,7 @@
   "site": "38love.com",
   "title": "오늘의 이슈 · 최신 글",
   "updated": "2026-12-29",
-  "count": 6,
+  "count": 7,
   "categories": [
     {
       "key": "morning",
@@ -15,9 +15,27 @@
     {
       "key": "themes",
       "label": "이슈 수혜주"
+    },
+    {
+      "key": "charts",
+      "label": "차트 읽기"
     }
   ],
   "posts": [
+    {
+      "id": "chart-01-pullback",
+      "category": "charts",
+      "category_label": "차트 읽기",
+      "title": "초보 주식 차트 읽기 ① — 눌림목 매수 구간은 어디일까?",
+      "summary": "전고점 저항선을 거래량 실린 양봉으로 돌파한 뒤, 거래량이 줄며 지지선까지 돌아오는 '눌림목 매수 구간'을 한 장 예시 차트와 3단계로 정리했습니다.",
+      "url": "/posts/chart-01-pullback.html",
+      "series_url": "/charts/",
+      "date": "2026-12-29",
+      "date_label": "2026. 12. 29.",
+      "thumb": "/assets/thumbs/chart-01-pullback.jpg",
+      "image": "/charts/chart-01-pullback.png",
+      "dynamic": false
+    },
     {
       "id": "2026-12-29-morning",
       "category": "morning",
