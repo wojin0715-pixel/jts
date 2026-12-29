@@ -2,7 +2,7 @@
   "site": "38love.com",
   "title": "오늘의 이슈 · 최신 글",
   "updated": "2026-12-29",
-  "count": 8,
+  "count": 9,
   "categories": [
     {
       "key": "morning",
@@ -22,6 +22,20 @@
     }
   ],
   "posts": [
+    {
+      "id": "chart-03-moving-average",
+      "category": "charts",
+      "category_label": "차트 읽기",
+      "title": "초보 주식 차트 읽기 ③ — 이동평균선 정배열 · 수렴→확산",
+      "summary": "이동평균선(이평선)은 해당 기간 종가 평균선이자 평균 매매단가. 5·20·60·120·240일선의 기간별 의미와 ① 이평선 정배열 ② 기울기 증가 ③ 수렴 → 확산 세 가지 핵심 매매 포인트를 한 장 예시 차트로 정리했습니다.",
+      "url": "/posts/chart-03-moving-average.html",
+      "series_url": "/charts/",
+      "date": "2026-12-29",
+      "date_label": "2026. 12. 29.",
+      "thumb": "/assets/thumbs/chart-03-moving-average.jpg",
+      "image": "/charts/chart-03-moving-average.png",
+      "dynamic": false
+    },
     {
       "id": "chart-02-predict-vs-confirm",
       "category": "charts",

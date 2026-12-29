@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초보 주식 차트 읽기 ③ — 이동평균선 정배열 · 수렴→확산 | 38love.com</title>
+  <meta name="description" content="초보 주식 차트 읽기 3편. 이동평균선(이평선)의 개념과 기간별 의미(5·20·60·120·240일선), 그리고 ① 이평선 정배열 ② 기울기 증가 ③ 수렴 → 확산 세 가지 핵심 매매 포인트를 한 장 예시 차트로 정리했습니다. 교육용 가상 예시 · 투자 권유 아님." />
+  <link rel="canonical" href="http://38love.com/posts/chart-03-moving-average.html" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="오늘의 이슈 · 38love.com" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="초보 주식 차트 읽기 ③ — 이동평균선 정배열 · 수렴→확산" />
+  <meta property="og:description" content="이동평균선은 그 기간 동안 사람들의 '평균 매매단가'를 이은 선. 정배열·기울기 증가·수렴→확산 세 가지 핵심 포인트를 한 장 예시 차트와 카드로 정리했습니다." />
+  <meta property="og:url" content="http://38love.com/posts/chart-03-moving-average.html" />
+  <meta property="og:image" content="http://38love.com/charts/chart-03-moving-average.png" />
+  <meta property="article:published_time" content="2026-12-29" />
+  <meta property="article:modified_time" content="2026-12-29" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="초보 주식 차트 읽기 ③ — 이동평균선 정배열 · 수렴→확산" />
+  <meta name="twitter:description" content="이동평균선은 그 기간 동안 사람들의 '평균 매매단가'를 이은 선. 정배열·기울기 증가·수렴→확산 세 가지 핵심 포인트를 한 장 예시 차트와 카드로 정리했습니다." />
+  <meta name="twitter:image" content="http://38love.com/charts/chart-03-moving-average.png" />
+  <meta name="theme-color" content="#0d1321" />
+  <link rel="stylesheet" href="/assets/market.css?v=20261229a" />
+  <link rel="stylesheet" href="/assets/blog.css?v=20261229a" />
+  <style>
+    .chart-figure { margin: 18px 0 0; }
+    .chart-figure img {
+      display: block; max-width: 100%; height: auto; border-radius: 14px;
+      border: 1px solid var(--line); background: #0b101d;
+    }
+    .chart-figure figcaption {
+      margin-top: 9px; font-size: 12px; color: #8b99b4; text-align: center;
+      word-break: keep-all; line-height: 1.6;
+    }
+
+    .point-cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 0; }
+    .point-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 15px 15px 14px; display: flex; gap: 12px; align-items: flex-start; min-width: 0;
+    }
+    .point-num {
+      flex: 0 0 auto; width: 38px; height: 38px; border-radius: 11px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 900; letter-spacing: 0.01em;
+      background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.4); color: #fda4af;
+    }
+    .point-card:nth-child(2) .point-num { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #ffd58a; }
+    .point-card:nth-child(3) .point-num { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.4); color: #6ee7b7; }
+    .point-body { min-width: 0; flex: 1 1 auto; }
+    .point-body h3 {
+      font-size: 16px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em;
+      margin: 6px 0 5px; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .point-body p { font-size: 14px; line-height: 1.7; color: #c9d4e8; margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+    .point-body p b { color: var(--text); }
+
+    .ma-basis { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 14px 0 0; }
+    .ma-period {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 12px 14px; min-width: 0;
+      border-left: 4px solid var(--line);
+    }
+    .ma-period.p5 { border-left-color: #fb7185; }
+    .ma-period.p20 { border-left-color: #fbbf24; }
+    .ma-period.p60 { border-left-color: #34d399; }
+    .ma-period.p120 { border-left-color: #a78bfa; }
+    .ma-period.p240 { border-left-color: #94a3b8; }
+    .ma-period .ma-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .ma-period .ma-name { font-size: 15.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+    .ma-period .ma-term {
+      font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: #c9d4e8;
+    }
+    .ma-period p { font-size: 13.5px; line-height: 1.65; color: #c9d4e8; margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+    .ma-period p b { color: var(--text); }
+
+    .legend { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .legend li {
+      display: flex; gap: 10px; align-items: flex-start;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--line);
+      border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.6;
+      color: #c9d4e8; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .legend .swatch { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 4px; margin-top: 5px; }
+    .legend .sw-conv { background: #f5c542; }
+    .legend .sw-break { background: #34d399; }
+    .legend .sw-align { background: #fb7185; border-radius: 999px; }
+    .legend .sw-slope { background: #f59e0b; border-radius: 999px; }
+    .legend .sw-vol { background: #64748b; }
+    .legend li b { color: var(--text); }
+
+    .check-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .check-list li {
+      position: relative; padding-left: 22px; font-size: 14px; line-height: 1.7;
+      color: #c9d4e8; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .check-list li::before {
+      content: "✓"; position: absolute; left: 2px; top: 0; color: var(--green); font-weight: 800;
+    }
+    .check-list li b { color: var(--text); }
+
+    .disclaimer-box {
+      margin: 22px 0 0; padding: 14px 16px; border-radius: 14px;
+      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #f1dfb9; font-size: 13.5px; line-height: 1.7; word-break: keep-all;
+    }
+    .disclaimer-box b { color: #ffd58a; }
+
+    @media (min-width: 761px) {
+      .point-cards { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .point-card { flex-direction: column; gap: 6px; padding: 18px 18px 18px; }
+      .point-body h3 { margin-top: 4px; font-size: 17px; }
+      .ma-basis { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .chart-figure { margin-top: 22px; }
+    }
+    @media (max-width: 760px) {
+      .point-body h3 { font-size: 15.5px; }
+      .point-num { width: 34px; height: 34px; border-radius: 10px; font-size: 13px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "http://38love.com/posts/chart-03-moving-average.html#article",
+        "headline": "초보 주식 차트 읽기 ③ — 이동평균선 정배열 · 수렴→확산",
+        "description": "이동평균선(이평선)의 개념과 기간별 의미(5·20·60·120·240일선), 그리고 ① 이평선 정배열 ② 기울기 증가 ③ 수렴 → 확산 세 가지 핵심 매매 포인트를 한 장 예시 차트로 정리했습니다. 교육용 가상 예시 · 투자 권유 아님.",
+        "inLanguage": "ko",
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "mainEntityOfPage": "http://38love.com/posts/chart-03-moving-average.html",
+        "image": "http://38love.com/charts/chart-03-moving-average.png",
+        "articleSection": "차트 읽기",
+        "author": { "@type": "Organization", "name": "경제이슈 (38love.com)", "url": "http://38love.com/" },
+        "publisher": { "@type": "Organization", "name": "경제이슈 (38love.com)", "url": "http://38love.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "http://38love.com/" },
+          { "@type": "ListItem", "position": 2, "name": "차트 읽기", "item": "http://38love.com/charts/" },
+          { "@type": "ListItem", "position": 3, "name": "초보 주식 차트 읽기 ③ — 이동평균선 정배열 · 수렴→확산", "item": "http://38love.com/posts/chart-03-moving-average.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-badge">經</span>
+        <span>오늘의 이슈 <small style="color:var(--muted);font-weight:500;">38love.com</small></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a class="nav-box" href="/today/">오늘의 이슈</a>
+        <a class="nav-box" href="/themes/">이슈 수혜주</a>
+        <a class="nav-secondary" href="/charts/">차트 읽기</a>
+        <a class="nav-secondary" href="/posts/2026-12-29-morning.html#schedule">증시 일정</a>
+        <a class="nav-secondary" href="/#morning">경제 브리핑</a>
+        <a class="nav-cta" href="https://www.youtube.com/@기업공부" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-wrap">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="/">홈</a><span class="sep">›</span><a href="/charts/">차트 읽기</a><span class="sep">›</span><span>③ 이동평균선 정배열 · 수렴→확산</span>
+    </nav>
+
+    <header class="post-head">
+      <span class="post-cat cat-charts">차트 읽기</span>
+      <h1>초보 주식 차트 읽기 ③ — 이동평균선 정배열 · 수렴→확산</h1>
+      <div class="post-meta">
+        <span>경제이슈 · 38love.com</span><span class="dot">·</span>
+        <time datetime="2026-12-29">2026. 12. 29. (화)</time><span class="dot">·</span>
+        <span>초보 차트 읽기 EP.03 · 읽는 시간 약 5분</span>
+      </div>
+      <p class="post-lead">이동평균선은 일정 기간 동안 사람들이 산 <strong>'평균 매매단가'</strong>를 이은 선입니다. 평소에는 여러 선이 뒤엉켜 있다가, <strong>한곳에 모였다가(수렴) 거래량과 함께 위로 벌어질 때(확산)</strong> 추세의 방향이 보입니다. 그림 한 장과 세 가지 포인트로 정리했습니다.</p>
+    </header>
+
+    <figure class="chart-figure">
+      <img src="/charts/chart-03-moving-average.png" alt="이동평균선 정배열과 수렴→확산을 설명하는 교육용 예시 차트. 5일·20일·60일·120일선이 한곳에 모인 수렴 구간에서 거래량이 급증하며 위로 벌어지고, 위에서부터 5일·20일·60일·120일 순서로 나란히 우상향하는 정배열 구간, 기울기가 가팔라지는 매수 심리 강함 구간이 표시되어 있습니다. 아래에 기간별 의미와 01·02·03 카드." width="1080" height="1350" />
+      <figcaption>교육용 가상 예시 차트 · 실제 종목 데이터가 아닙니다. (투자 권유 아님)</figcaption>
+    </figure>
+
+    <section class="post-section" aria-label="이동평균선이란">
+      <h2>이동평균선(이평선)이란?</h2>
+      <p class="section-sub">그림 속 형형색색의 선 네 개가 모두 이동평균선입니다.</p>
+      <div class="callout">
+        <strong>이동평균선 = 해당 기간 종가의 평균선 = 그 기간 동안 사람들의 '평균 매매단가'.</strong> 예를 들어 20일선은 최근 20일 동안의 종가를 평균내어 이은 선입니다. 주가가 이 선 위에 있다면 최근 20일 동안 산 사람들이 평균적으로 이익 구간에 있다는 뜻으로 읽습니다.
+      </div>
+      <ul class="check-list">
+        <li><b>종가 기준</b> — 하루의 마지막 가격(종가)을 모아 평균을 냅니다.</li>
+        <li><b>기간이 길수록 완만</b> — 짧은 기간(5일)은 빠르게 흔들리고, 긴 기간(120·240일)은 천천히 움직입니다.</li>
+        <li><b>직접 그릴 필요 없음</b> — 대부분의 주식 차트 앱에서 기본으로 표시해 줍니다.</li>
+      </ul>
+    </section>
+
+    <section class="post-section" aria-label="기간별 의미">
+      <h2>기간별 의미 — 5일선부터 240일선까지</h2>
+      <p class="section-sub">그림 속 '이평선 기간별 의미' 다섯 칸과 같은 내용입니다. 차트마다 기본으로 켜 두는 선은 5·20·60·120일선입니다.</p>
+      <div class="ma-basis">
+        <article class="ma-period p5">
+          <div class="ma-head"><span class="ma-name">5일선</span><span class="ma-term">1주 · 단기</span></div>
+          <p>최근 1주일 평균 매매단가입니다. <b>가장 빠르게 움직여</b> 단기 심리를 보여 주며, 기울기가 가장 가파를 수 있습니다.</p>
+        </article>
+        <article class="ma-period p20">
+          <div class="ma-head"><span class="ma-name">20일선</span><span class="ma-term">1달 · 중기</span></div>
+          <p>최근 1달 평균 매매단가입니다. <b>단기 추세의 기준선</b>으로 많이 보며, 이 선이 위로 향하는지가 단기 흐름의 방향을 알려 줍니다.</p>
+        </article>
+        <article class="ma-period p60">
+          <div class="ma-head"><span class="ma-name">60일선</span><span class="ma-term">3달 · 중기</span></div>
+          <p>최근 3달(약 한 분기) 평균 매매단가입니다. 단기보다 <b>매끄럽게 움직여</b> 중기 추세를 확인할 때 씁니다.</p>
+        </article>
+        <article class="ma-period p120">
+          <div class="ma-head"><span class="ma-name">120일선</span><span class="ma-term">6달 · 장기</span></div>
+          <p>최근 6달(약 반년) 평균 매매단가입니다. <b>장기 흐름의 바탕선</b>으로, 주가가 이 아래에 오래 있으면 장기 흐름이 약하다고 봅니다.</p>
+        </article>
+        <article class="ma-period p240">
+          <div class="ma-head"><span class="ma-name">240일선</span><span class="ma-term">1년 · 장기</span></div>
+          <p>최근 1년 평균 매매단가입니다. <b>대표적인 장기선</b>으로, 1년 동안 산 사람들의 평균 단가를 보여 줍니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="post-section" aria-label="세 가지 핵심 매매 포인트">
+      <h2>한 장 요약 — 세 가지 핵심 매매 포인트</h2>
+      <p class="section-sub">그림 아래 01·02·03 카드와 같은 내용입니다.</p>
+      <div class="point-cards">
+        <article class="point-card">
+          <span class="point-num">01</span>
+          <div class="point-body">
+            <h3>이평선 정배열</h3>
+            <p>위에서부터 <b>5·20·60·120일선</b> 순서로 나란히 우상향하는 모습입니다. 짧은 선이 위에 있다는 것은 최근 평균 매매단가가 더 높다는 뜻 — 최근에 산 사람이 더 비싸게 샀고, 주가가 <b>우상향</b>하고 있다는 의미입니다.</p>
+          </div>
+        </article>
+        <article class="point-card">
+          <span class="point-num">02</span>
+          <div class="point-body">
+            <h3>기울기 증가</h3>
+            <p>5일선이 <b>완만하면 관망</b>, <b>가파르게 서면 매수 심리가 강함</b>을 뜻합니다. 기울기가 갑자기 가팔라지는 자리는 적극적인 매수 심리가 들어오는 곳으로 읽습니다.</p>
+          </div>
+        </article>
+        <article class="point-card">
+          <span class="point-num">03</span>
+          <div class="point-body">
+            <h3>수렴 → 확산</h3>
+            <p>선들이 <b>한곳에 뭉친 뒤(수렴)</b>, <b>거래량과 함께 위로 벌어질 때(확산)</b> 주목합니다. 수렴은 평균단가가 한곳에 모인 상태, 확산 돌파는 정배열이 시작되는 자리입니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="post-section" aria-label="그림 속 표시 읽기">
+      <h2>그림 속 표시 읽기</h2>
+      <p class="section-sub">예시 차트 위의 번호와 문구가 가리키는 것들입니다.</p>
+      <ul class="legend">
+        <li><span class="swatch sw-conv"></span><span><b>① 이평선 수렴 구간</b> — 네 선이 옆으로 겹치며 평균단가가 한곳에 모인 자리입니다. 방향을 기다리는 구간입니다.</span></li>
+        <li><span class="swatch sw-break"></span><span><b>② 수렴 → 확산 돌파</b> — 선들이 모인 자리에서 거래량이 실리며 위로 벌어지기 시작하는 지점입니다.</span></li>
+        <li><span class="swatch sw-align"></span><span><b>③ 정배열 (5 &gt; 20 &gt; 60 &gt; 120)</b> — 위에서부터 5일·20일·60일·120일선 순서로 나란히 우상향하는 구간입니다.</span></li>
+        <li><span class="swatch sw-slope"></span><span><b>기울기 가팔라짐 = 매수 심리 강함</b> — 5일선이 가파르게 서는 구간입니다.</span></li>
+        <li><span class="swatch sw-vol"></span><span><b>거래량 확산 시 급증 ↑</b> — 확산이 시작되는 자리에서 거래량 막대가 길어집니다.</span></li>
+      </ul>
+    </section>
+
+    <section class="post-section" aria-label="초보가 자주 놓치는 포인트">
+      <h2>초보가 자주 놓치는 포인트</h2>
+      <div class="callout">
+        <strong>이동평균선은 '과거의 평균'입니다.</strong> 이미 지난 가격을 평균낸 선이라 방향이 늦게 바뀝니다. 정배열만 보고 따라 들어가기보다, 거래량과 함께 현재 가격이 어느 선 위에 있는지 보는 습관이 중요합니다.
+      </div>
+      <ul class="check-list">
+        <li><b>횡보 구간에서는 선이 자주 엉킵니다</b> — 방향이 없는 구간에서는 이평선이 서로 교차하며 신호가 흔들립니다. 수렴 구간은 '기다리는 자리'로 봅니다.</li>
+        <li><b>정배열은 이미 오른 뒤에 보일 수 있습니다</b> — 정배열이 뚜렷해졌을 때는 상승이 한참 진행된 경우도 많습니다. 늦게 쫓아가지 않도록 거래량·지지선과 함께 확인합니다.</li>
+        <li><b>선 하나만으로 판단하지 않기</b> — 5일선 하나만 보지 말고, 20·60·120일선까지 함께 놓고 배열과 기울기를 봅니다.</li>
+      </ul>
+    </section>
+
+    <div class="disclaimer-box" role="note">
+      ⚠️ <b>교육용 안내</b> — 이 글과 차트는 <b>특정 종목 매수·매도 권유가 아닌 차트 원리 이해용 가상 예시</b>입니다. 수치와 선은 설명을 위해 만든 것이며 실제 시세가 아닙니다. 투자 판단과 결과의 책임은 본인에게 있습니다.
+    </div>
+
+    <section class="post-section" aria-label="차트 읽기 시리즈">
+      <h2>📚 차트 읽기 시리즈</h2>
+      <p class="section-sub">앞 편부터 차례대로 보시면 흐름이 이어집니다.</p>
+      <div class="related-grid">
+        <a class="related-card" href="/posts/chart-02-predict-vs-confirm.html">
+          <div class="meta">초보 차트 읽기 EP.02 · 2026. 12. 29.</div>
+          <h3>초보 주식 차트 읽기 ② — 눌림 예측매매 vs 확인매매</h3>
+          <p>지지선에 닿을 때 먼저 들어가는 예측매매와 버티고 다시 오를 때 확인하고 들어가는 확인매매. 장점·단점·어울리는 자리로 비교했습니다.</p>
+        </a>
+        <a class="related-card" href="/posts/chart-01-pullback.html">
+          <div class="meta">초보 차트 읽기 EP.01 · 2026. 12. 29.</div>
+          <h3>초보 주식 차트 읽기 ① — 눌림목 매수 구간은 어디일까?</h3>
+          <p>전고점 돌파 + 거래량 확인 → 거래량 줄며 되돌림 → 손절 기준 먼저 설정. 눌림목 자리를 한 장 예시 차트와 3단계로 정리했습니다.</p>
+        </a>
+        <a class="related-card" href="/charts/">
+          <div class="meta">초보 차트 읽기</div>
+          <h3>초보 주식 차트 읽기 시리즈 모아보기</h3>
+          <p>한 편에 한 가지씩 차트 원리를 그림과 카드로 정리합니다.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="post-section" aria-label="유튜브 경제이슈">
+      <h2>📺 유튜브에서도 함께 보기</h2>
+      <p class="section-sub">유튜브 <strong>경제이슈</strong> 커뮤니티에도 같은 차트를 올립니다.</p>
+      <div class="channel-bar">
+        <a class="btn btn-primary" href="https://www.youtube.com/@기업공부" target="_blank" rel="noopener">▶ 유튜브 경제이슈 (@기업공부)</a>
+        <a class="btn" href="/charts/">📊 차트 읽기 모음</a>
+        <a class="btn" href="/">🏠 홈으로</a>
+      </div>
+    </section>
+
+    <div class="back-row">
+      <a class="btn back-btn" href="/">← 목록으로</a>
+      <a class="btn" href="/charts/">← 차트 읽기 모음</a>
+      <a class="btn" href="/posts/chart-02-predict-vs-confirm.html">← ②편 눌림 예측매매 vs 확인매매</a>
+    </div>
+
+    <section class="post-section" aria-label="관련 글">
+      <h2>🔗 함께 보면 좋은 글</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/posts/chart-01-pullback.html">
+          <div class="meta">초보 차트 읽기 EP.01</div>
+          <h3>초보 주식 차트 읽기 ① — 눌림목 매수 구간은 어디일까?</h3>
+          <p>전고점 돌파, 거래량 감소, 손절 기준을 한 장 예시 차트와 3단계로 정리했습니다.</p>
+        </a>
+        <a class="related-card" href="/themes/">
+          <div class="meta">이슈 수혜주 · 2026. 12. 29.</div>
+          <h3>전쟁·미중무역·AI·금리·에너지 이슈별 수혜주 노트 17선</h3>
+          <p>이슈별 참고 종목과 반대 리스크를 카드로 정리했습니다.</p>
+        </a>
+        <a class="related-card" href="/today/">
+          <div class="meta">오늘의 이슈 · 종목이슈</div>
+          <h3>오늘의 이슈종목 TOP 5</h3>
+          <p>평일 장 마감 직후 거래대금 상위 5종목과 돈이 몰린 이유를 한 줄로 정리합니다.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="channels">
+    <div class="container footer-row">
+      <div>
+        <strong>오늘의 이슈 · 38love.com</strong><br />
+        투자 권유가 아닌 정보 정리·교육 목적의 콘텐츠입니다. 모든 투자 판단의 책임은 본인에게 있습니다.
+      </div>
+      <div class="footer-links">
+        <a href="/today/">오늘의 이슈</a>
+        <a href="/themes/">이슈 수혜주</a>
+        <a href="/charts/">차트 읽기</a>
+        <a href="https://www.youtube.com/@기업공부" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@ts65271" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/tt2329392/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://38lovets.blogspot.com/" target="_blank" rel="noopener">책 블로그</a>
+        <a href="/about.html">소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
