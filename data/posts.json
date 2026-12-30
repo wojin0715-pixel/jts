@@ -1,8 +1,8 @@
 {
   "site": "38love.com",
   "title": "오늘의 이슈 · 최신 글",
-  "updated": "2026-12-30",
-  "count": 10,
+  "updated": "2026-12-31",
+  "count": 11,
   "categories": [
     {
       "key": "morning",
@@ -22,6 +22,23 @@
     }
   ],
   "posts": [
+    {
+      "id": "2026-12-31-morning",
+      "category": "morning",
+      "category_label": "아침 이슈",
+      "title": "다우 5만 붕괴 · 엔비디아 '할라피뇨' 충격 · 보안주 52주 최고 (2026.12.31 아침 브리핑)",
+      "summary": "매파적 FOMC 의사록에 뉴욕증시 3거래일 연속 하락(다우 49,962.51 -0.98% 5만선 하회), 엔비디아 '할라피뇨' 자체칩 충격(-2.46%), 사이버보안주 52주 최고(크라우드스트라이크 +3.41%), 오늘 한국 증시 휴장과 1/4(월) 10시 첫 개장 일정을 정리했습니다.",
+      "url": "/posts/2026-12-31-morning.html",
+      "date": "2026-12-31",
+      "date_label": "2026. 12. 31.",
+      "thumb": "/assets/thumbs/2026-12-31-morning.jpg",
+      "image": "/posts/og-2026-12-31.png",
+      "dynamic": false,
+      "links": {
+        "youtube": "https://youtube.com/shorts/EbDNzhLKCVE",
+        "tiktok": "https://www.tiktok.com/@ts65271/video/7725228431570455814"
+      }
+    },
     {
       "id": "2026-12-30-morning",
       "category": "morning",
