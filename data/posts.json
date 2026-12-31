@@ -1,8 +1,8 @@
 {
   "site": "38love.com",
   "title": "오늘의 이슈 · 최신 글",
-  "updated": "2026-12-31",
-  "count": 11,
+  "updated": "2027-01-01",
+  "count": 12,
   "categories": [
     {
       "key": "morning",
@@ -22,6 +22,23 @@
     }
   ],
   "posts": [
+    {
+      "id": "2027-01-01-morning",
+      "category": "morning",
+      "category_label": "아침 이슈",
+      "title": "유가 80달러 돌파 · 구리 관세 15% 발효 · FCX +12.5% (2027.01.01 아침 브리핑)",
+      "summary": "2027년 1월 1일(금) 아침 브리핑. 이란 공습 재개 보도에 WTI $80.87(+5.9%)·브렌트 $90.33(+7%), 美 10년물 5.20%(2001년 이후 첫 연말 5%대). 정제구리 15% 관세·대중 AI칩 수출통제법 오늘 발효, 나스닥 핫이슈 FCX +12.53%·MU -2.61%·NVDA -1.33%, 2027년 새해 제도와 1/4(월) 10시 첫 개장 일정을 정리했습니다.",
+      "url": "/posts/2027-01-01-morning.html",
+      "date": "2027-01-01",
+      "date_label": "2027. 1. 1.",
+      "thumb": "/assets/thumbs/2027-01-01-morning.jpg",
+      "image": "/posts/og-2027-01-01.png",
+      "dynamic": false,
+      "links": {
+        "youtube": "https://youtube.com/shorts/2ODAbNdDZAA",
+        "tiktok": "https://www.tiktok.com/@ts65271/video/7725599712555928853"
+      }
+    },
     {
       "id": "2026-12-31-morning",
       "category": "morning",
@@ -190,11 +207,11 @@
       "id": "themes",
       "category": "themes",
       "category_label": "이슈 수혜주",
-      "title": "전쟁·미중무역·AI·금리·에너지 이슈별 수혜주 노트 18선",
-      "summary": "전쟁·지정학(방산·정유·해운·금), 미·중 무역전쟁(희토류·리쇼어링), AI·반도체(HBM·전력설비·냉각), 금리 인하·인상, 고환율까지 — 한국·미국 대표 참고 종목과 반대 리스크를 카드마다 함께 적었습니다. 12/30 구글 제미나이 4 코드 탈취 · AI/사이버보안 카드 추가.",
+      "title": "전쟁·미중무역·AI·금리·에너지 이슈별 수혜주 노트 19선",
+      "summary": "전쟁·지정학(방산·정유·해운·금), 미·중 무역전쟁(희토류·리쇼어링), AI·반도체(HBM·전력설비·냉각), 금리 인하·인상, 고환율까지 — 한국·미국 대표 참고 종목과 반대 리스크를 카드마다 함께 적었습니다. 2027/1/1 이란 공습 위기 · 정제구리 15% 관세 발효 카드 추가.",
       "url": "/themes/",
-      "date": "2026-12-30",
-      "date_label": "2026. 12. 30.",
+      "date": "2027-01-01",
+      "date_label": "2027. 1. 1.",
       "thumb": "/assets/thumbs/themes.jpg",
       "image": "/themes/og-themes.png",
       "dynamic": false
