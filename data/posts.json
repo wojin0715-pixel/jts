@@ -1,8 +1,8 @@
 {
   "site": "38love.com",
   "title": "오늘의 이슈 · 최신 글",
-  "updated": "2027-01-01",
-  "count": 12,
+  "updated": "2027-01-02",
+  "count": 13,
   "categories": [
     {
       "key": "morning",
@@ -22,6 +22,22 @@
     }
   ],
   "posts": [
+    {
+      "id": "2027-01-02-morning",
+      "category": "morning",
+      "category_label": "아침 이슈",
+      "title": "삼성 HBM 40% 역전? · 한국 수출 1조 달러 돌파 (2027.01.02 아침 브리핑)",
+      "summary": "2027년 1월 2일(토) 아침 브리핑. 카운터포인트리서치는 2027년 HBM 출하량 점유율을 삼성전자 40% > SK하이닉스 37% > 마이크론 23%로 전망(전년 SK 46%·삼성 31%). 2026년 한국 수출 사상 첫 1조 달러 돌파(1조 1,931억 달러, +68.2%, 반도체 5,342억 달러 44.8%, 무역수지 흑자 4,048억 달러 역대 최대). 이란·호르무즈 긴장과 1/4(월) 오전 10시 첫 정규장 일정.",
+      "url": "/posts/2027-01-02-morning.html",
+      "date": "2027-01-02",
+      "date_label": "2027. 1. 2.",
+      "thumb": "/assets/thumbs/2027-01-02-morning.jpg",
+      "image": "/posts/og-2027-01-02.png",
+      "dynamic": false,
+      "links": {
+        "youtube": "https://youtube.com/shorts/UWsWlXAHzk0"
+      }
+    },
     {
       "id": "2027-01-01-morning",
       "category": "morning",
